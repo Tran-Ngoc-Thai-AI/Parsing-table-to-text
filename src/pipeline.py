@@ -47,16 +47,17 @@ class DocumentPipeline:
                 folder-a/0001.docx
 
             output:
-                folder-a/0001.md
+                0001.md
         """
-        return str(
-            PurePosixPath(input_blob_name).with_suffix(".md")
-        )
+        return PurePosixPath(
+            PurePosixPath(input_blob_name).name
+        ).with_suffix(".md").name
 
     def should_process(
         self,
         input_metadata: dict,
         output_metadata: dict | None,
+        document_format: str = "VBLQ",
     ) -> tuple[bool, str]:
         """
         Determine whether an input blob needs processing.
@@ -73,6 +74,10 @@ class DocumentPipeline:
         input_etag = input_metadata["etag"]
         output_meta = output_metadata.get("metadata", {})
         output_source_etag = output_meta.get("source_etag")
+        output_source_format = output_meta.get("source_format")
+
+        if output_source_format != document_format:
+            return True, "FORMAT_CHANGED"
 
         if input_etag == output_source_etag:
             return False, "UNCHANGED"
@@ -96,6 +101,7 @@ class DocumentPipeline:
         input_client,
         output_client,
         prefix: str = "",
+        document_format: str = "VBLQ",
     ):
         """
         Synchronize Azure Blob INPUT -> OUTPUT.
@@ -106,6 +112,9 @@ class DocumentPipeline:
         - Unchanged files
         - Deleted files
         """
+        document_format = document_format.strip().upper()
+        if document_format not in {"VBLQ", "SILA"}:
+            raise ValueError("document_format must be VBLQ or SILA.")
 
         input_files = input_client.list_docx_metadata(prefix=prefix)
         output_files = output_client.list_md_metadata(prefix=prefix)
@@ -124,6 +133,7 @@ class DocumentPipeline:
         modified_count = 0
         unchanged_count = 0
         deleted_count = 0
+        format_changed_count = 0
         failed_count = 0
 
         print()
@@ -155,6 +165,7 @@ class DocumentPipeline:
             should_process, status = self.should_process(
                 input_metadata=input_metadata,
                 output_metadata=output_metadata,
+                document_format=document_format,
             )
 
             print()
@@ -224,6 +235,8 @@ class DocumentPipeline:
                     new_count += 1
                 elif status == "MODIFIED":
                     modified_count += 1
+                elif status == "FORMAT_CHANGED":
+                    format_changed_count += 1
 
                 print("→ PROCESS")
 
@@ -268,7 +281,10 @@ class DocumentPipeline:
                     output_meta = output_metadata.get("metadata", {})
                     source_content_md5 = output_meta.get("source_content_md5")
                     
-                    if source_content_md5:
+                    if (
+                        source_content_md5
+                        and output_meta.get("source_format") == document_format
+                    ):
                         # Calculate current MD5 to compare
                         current_content_md5 = self._calculate_file_md5(
                             local_input
@@ -313,6 +329,7 @@ class DocumentPipeline:
                 self.processor.process(
                     input_path=local_input,
                     output_path=local_output,
+                    document_format=document_format,
                 )
 
                 # ------------------------------------------------
@@ -325,6 +342,7 @@ class DocumentPipeline:
 
                 output_metadata["source_etag"] = input_metadata["etag"]
                 output_metadata["source_content_md5"] = current_content_md5
+                output_metadata["source_format"] = document_format
 
                 output_client.upload_file(
                     local_path=local_output,
@@ -358,9 +376,9 @@ class DocumentPipeline:
 
         for output_blob_name in output_map:
 
-            expected_input_name = str(
-                PurePosixPath(output_blob_name).with_suffix(".docx")
-            )
+            expected_input_name = PurePosixPath(
+                PurePosixPath(output_blob_name).name
+            ).with_suffix(".docx").name
 
             if expected_input_name not in input_map:
 
@@ -402,6 +420,7 @@ class DocumentPipeline:
 
         print(f"New       : {new_count}")
         print(f"Modified  : {modified_count}")
+        print(f"Format changed: {format_changed_count}")
         print(f"Unchanged : {unchanged_count}")
         print(f"Deleted   : {deleted_count}")
         print(f"Failed    : {failed_count}")

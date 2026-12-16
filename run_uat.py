@@ -89,10 +89,20 @@ def main():
             output_container = settings[
                 "AZURE_STORAGE_OUTPUT_CONTAINER"
             ]
+            document_format = settings.get(
+                "DOCUMENT_FORMAT",
+                "VBLQ",
+            ).strip().upper()
+
+            if document_format not in {"VBLQ", "SILA"}:
+                raise ValueError(
+                    "DOCUMENT_FORMAT must be VBLQ or SILA."
+                )
 
             print()
             print(f"Input container  : {input_container}")
             print(f"Output container : {output_container}")
+            print(f"Document format  : {document_format}")
 
             input_blob_storage = BlobStorageClient(
                 connection_string=connection_string,
@@ -117,6 +127,7 @@ def main():
                 input_client=input_blob_storage,
                 output_client=output_blob_storage,
                 prefix=azure_storage_prefix,
+                document_format=document_format,
             )
 
             print()

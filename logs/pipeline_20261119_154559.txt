@@ -1,0 +1,2625 @@
+================================================================================
+UAT DOCUMENT PIPELINE
+================================================================================
+
+Input container  : raw-documents
+Output container : parsing-raw-documents
+Document format  : SILA
+azure_storage_prefix: (ALL)
+
+================================================================================
+AZURE BLOB DOCUMENT PIPELINE
+================================================================================
+INPUT DOCX  : 236
+OUTPUT MD : 0
+
+--------------------------------------------------------------------------------
+[1/236] 012019thm_20261118_091516.docx/012019thm_20261118_091516.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6bfe1d44af576384.md
+✓ Uploaded: 012019thm_20261118_091516.docx/012019thm_20261118_091516.md
+
+--------------------------------------------------------------------------------
+[2/236] 012024thm_20261118_091139.docx/012024thm_20261118_091139.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\46885f895c3ae48b.md
+✓ Uploaded: 012024thm_20261118_091139.docx/012024thm_20261118_091139.md
+
+--------------------------------------------------------------------------------
+[3/236] 012025thm_20261118_090917.docx/012025thm_20261118_090917.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\879ac7e0f6d430d9.md
+✓ Uploaded: 012025thm_20261118_090917.docx/012025thm_20261118_090917.md
+
+--------------------------------------------------------------------------------
+[4/236] 012026thm_20261118_085953.docx/012026thm_20261118_085953.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\602b32d503fd3d9b.md
+✓ Uploaded: 012026thm_20261118_085953.docx/012026thm_20261118_085953.md
+
+--------------------------------------------------------------------------------
+[5/236] 022021thm_20261118_091301.docx/022021thm_20261118_091301.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\18d300cb8e32f08c.md
+✓ Uploaded: 022021thm_20261118_091301.docx/022021thm_20261118_091301.md
+
+--------------------------------------------------------------------------------
+[6/236] 022024thm_20261118_091133.docx/022024thm_20261118_091133.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bac82124c39f9634.md
+✓ Uploaded: 022024thm_20261118_091133.docx/022024thm_20261118_091133.md
+
+--------------------------------------------------------------------------------
+[7/236] 022025thm_20261118_090913.docx/022025thm_20261118_090913.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e55cd4f8ed0023a2.md
+✓ Uploaded: 022025thm_20261118_090913.docx/022025thm_20261118_090913.md
+
+--------------------------------------------------------------------------------
+[8/236] 022026thm_20261118_085950.docx/022026thm_20261118_085950.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e847f228904909c0.md
+✓ Uploaded: 022026thm_20261118_085950.docx/022026thm_20261118_085950.md
+
+--------------------------------------------------------------------------------
+[9/236] 032023thm_20261118_091210.docx/032023thm_20261118_091210.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\259566f1683ecbf2.md
+✓ Uploaded: 032023thm_20261118_091210.docx/032023thm_20261118_091210.md
+
+--------------------------------------------------------------------------------
+[10/236] 032024thm_20261118_091136.docx/032024thm_20261118_091136.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2f609393b077fbf2.md
+✓ Uploaded: 032024thm_20261118_091136.docx/032024thm_20261118_091136.md
+
+--------------------------------------------------------------------------------
+[11/236] 032025thm_20261118_090910.docx/032025thm_20261118_090910.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bc5276a6965a47e7.md
+✓ Uploaded: 032025thm_20261118_090910.docx/032025thm_20261118_090910.md
+
+--------------------------------------------------------------------------------
+[12/236] 032026thm_20261118_085947.docx/032026thm_20261118_085947.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d98c283da22fd0e2.md
+✓ Uploaded: 032026thm_20261118_085947.docx/032026thm_20261118_085947.md
+
+--------------------------------------------------------------------------------
+[13/236] 042021thm_20261118_091257.docx/042021thm_20261118_091257.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\78a50ce658c7b7d0.md
+✓ Uploaded: 042021thm_20261118_091257.docx/042021thm_20261118_091257.md
+
+--------------------------------------------------------------------------------
+[14/236] 042024thm_20261118_091130.docx/042024thm_20261118_091130.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\da2760c0b3f84c08.md
+✓ Uploaded: 042024thm_20261118_091130.docx/042024thm_20261118_091130.md
+
+--------------------------------------------------------------------------------
+[15/236] 042025thm_20261118_090858.docx/042025thm_20261118_090858.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c67c4fc5b7143179.md
+✓ Uploaded: 042025thm_20261118_090858.docx/042025thm_20261118_090858.md
+
+--------------------------------------------------------------------------------
+[16/236] 042026thm_20261118_085914.docx/042026thm_20261118_085914.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5ede1a1468d00b78.md
+✓ Uploaded: 042026thm_20261118_085914.docx/042026thm_20261118_085914.md
+
+--------------------------------------------------------------------------------
+[17/236] 052025thm_20261118_090855.docx/052025thm_20261118_090855.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bd5f425d67315191.md
+✓ Uploaded: 052025thm_20261118_090855.docx/052025thm_20261118_090855.md
+
+--------------------------------------------------------------------------------
+[18/236] 052026thm_20261118_085944.docx/052026thm_20261118_085944.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a4d7d5dadc274d95.md
+✓ Uploaded: 052026thm_20261118_085944.docx/052026thm_20261118_085944.md
+
+--------------------------------------------------------------------------------
+[19/236] 062023thm_20261118_091206.docx/062023thm_20261118_091206.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1d32df7475485f2a.md
+✓ Uploaded: 062023thm_20261118_091206.docx/062023thm_20261118_091206.md
+
+--------------------------------------------------------------------------------
+[20/236] 062026thm_20261118_085911.docx/062026thm_20261118_085911.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\04756048b2d5090b.md
+✓ Uploaded: 062026thm_20261118_085911.docx/062026thm_20261118_085911.md
+
+--------------------------------------------------------------------------------
+[21/236] 072020thm_20261118_091351.docx/072020thm_20261118_091351.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\dff244ee3cf26e30.md
+✓ Uploaded: 072020thm_20261118_091351.docx/072020thm_20261118_091351.md
+
+--------------------------------------------------------------------------------
+[22/236] 072025thm_20261118_090852.docx/072025thm_20261118_090852.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9d6a4fe323d0f629.md
+✓ Uploaded: 072025thm_20261118_090852.docx/072025thm_20261118_090852.md
+
+--------------------------------------------------------------------------------
+[23/236] 072026thm_20261118_085939.docx/072026thm_20261118_085939.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eb5fcff9b882e00d.md
+✓ Uploaded: 072026thm_20261118_085939.docx/072026thm_20261118_085939.md
+
+--------------------------------------------------------------------------------
+[24/236] 082019thm_20261118_091512.docx/082019thm_20261118_091512.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e7065ae3ce88fc0d.md
+✓ Uploaded: 082019thm_20261118_091512.docx/082019thm_20261118_091512.md
+
+--------------------------------------------------------------------------------
+[25/236] 082026thm_20261118_085936.docx/082026thm_20261118_085936.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\17ed19896f6d9a44.md
+✓ Uploaded: 082026thm_20261118_085936.docx/082026thm_20261118_085936.md
+
+--------------------------------------------------------------------------------
+[26/236] 092023thm_20261118_091156.docx/092023thm_20261118_091156.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eb058423fee1179d.md
+✓ Uploaded: 092023thm_20261118_091156.docx/092023thm_20261118_091156.md
+
+--------------------------------------------------------------------------------
+[27/236] 092026thm_20261118_085932.docx/092026thm_20261118_085932.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\ede26d2c5741d44a.md
+✓ Uploaded: 092026thm_20261118_085932.docx/092026thm_20261118_085932.md
+
+--------------------------------------------------------------------------------
+[28/236] 102020thm_20261118_091348.docx/102020thm_20261118_091348.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c995776a3a891744.md
+✓ Uploaded: 102020thm_20261118_091348.docx/102020thm_20261118_091348.md
+
+--------------------------------------------------------------------------------
+[29/236] 102025thm_20261118_090847.docx/102025thm_20261118_090847.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\88856677fc1d54a5.md
+✓ Uploaded: 102025thm_20261118_090847.docx/102025thm_20261118_090847.md
+
+--------------------------------------------------------------------------------
+[30/236] 102026thm_20261118_085929.docx/102026thm_20261118_085929.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5286f064891a18aa.md
+✓ Uploaded: 102026thm_20261118_085929.docx/102026thm_20261118_085929.md
+
+--------------------------------------------------------------------------------
+[31/236] 112026thm_20261118_085926.docx/112026thm_20261118_085926.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\f6c46d0fff1ec1dd.md
+✓ Uploaded: 112026thm_20261118_085926.docx/112026thm_20261118_085926.md
+
+--------------------------------------------------------------------------------
+[32/236] 122024thm_20261118_091127.docx/122024thm_20261118_091127.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eebc8a7464c6f704.md
+✓ Uploaded: 122024thm_20261118_091127.docx/122024thm_20261118_091127.md
+
+--------------------------------------------------------------------------------
+[33/236] 122026thm_20261118_085923.docx/122026thm_20261118_085923.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bd9ce9a72bdf2d6f.md
+✓ Uploaded: 122026thm_20261118_085923.docx/122026thm_20261118_085923.md
+
+--------------------------------------------------------------------------------
+[34/236] 132019thm_20261118_091509.docx/132019thm_20261118_091509.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a222c1f98cc33cd4.md
+✓ Uploaded: 132019thm_20261118_091509.docx/132019thm_20261118_091509.md
+
+--------------------------------------------------------------------------------
+[35/236] 132024thm_20261118_091124.docx/132024thm_20261118_091124.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8ad931c4ade389b4.md
+✓ Uploaded: 132024thm_20261118_091124.docx/132024thm_20261118_091124.md
+
+--------------------------------------------------------------------------------
+[36/236] 132026thm_20261118_085920.docx/132026thm_20261118_085920.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a64426b37ad470cf.md
+✓ Uploaded: 132026thm_20261118_085920.docx/132026thm_20261118_085920.md
+
+--------------------------------------------------------------------------------
+[37/236] 142026thm_20261118_085917.docx/142026thm_20261118_085917.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d372a98a84eaa001.md
+✓ Uploaded: 142026thm_20261118_085917.docx/142026thm_20261118_085917.md
+
+--------------------------------------------------------------------------------
+[38/236] 152025thm_20261118_090844.docx/152025thm_20261118_090844.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\0b8fa1f9b5c9eca6.md
+✓ Uploaded: 152025thm_20261118_090844.docx/152025thm_20261118_090844.md
+
+--------------------------------------------------------------------------------
+[39/236] 152026thm_20261118_085907.docx/152026thm_20261118_085907.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\be4bbb858588844f.md
+✓ Uploaded: 152026thm_20261118_085907.docx/152026thm_20261118_085907.md
+
+--------------------------------------------------------------------------------
+[40/236] 162019thm_20261118_091506.docx/162019thm_20261118_091506.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\cdeed06e0c50da66.md
+✓ Uploaded: 162019thm_20261118_091506.docx/162019thm_20261118_091506.md
+
+--------------------------------------------------------------------------------
+[41/236] 162020thm_20261118_091344.docx/162020thm_20261118_091344.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\68abd90bc2ca1c89.md
+✓ Uploaded: 162020thm_20261118_091344.docx/162020thm_20261118_091344.md
+
+--------------------------------------------------------------------------------
+[42/236] 162024thm_20261118_091121.docx/162024thm_20261118_091121.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5b63224a2f3e013b.md
+✓ Uploaded: 162024thm_20261118_091121.docx/162024thm_20261118_091121.md
+
+--------------------------------------------------------------------------------
+[43/236] 162025thm_20261118_090841.docx/162025thm_20261118_090841.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e470f0fac0041737.md
+✓ Uploaded: 162025thm_20261118_090841.docx/162025thm_20261118_090841.md
+
+--------------------------------------------------------------------------------
+[44/236] 162026thm_20261118_085903.docx/162026thm_20261118_085903.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8b2193dbd8e997b9.md
+✓ Uploaded: 162026thm_20261118_085903.docx/162026thm_20261118_085903.md
+
+--------------------------------------------------------------------------------
+[45/236] 172019thm_20261118_091502.docx/172019thm_20261118_091502.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\852d67ce1fcca10a.md
+✓ Uploaded: 172019thm_20261118_091502.docx/172019thm_20261118_091502.md
+
+--------------------------------------------------------------------------------
+[46/236] 172025thm_20261118_090838.docx/172025thm_20261118_090838.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\01d5ec871796ca3c.md
+✓ Uploaded: 172025thm_20261118_090838.docx/172025thm_20261118_090838.md
+
+--------------------------------------------------------------------------------
+[47/236] 172026thm_20261118_085859.docx/172026thm_20261118_085859.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\3c7604911fff6468.md
+✓ Uploaded: 172026thm_20261118_085859.docx/172026thm_20261118_085859.md
+
+--------------------------------------------------------------------------------
+[48/236] 182021thm_20261118_091254.docx/182021thm_20261118_091254.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bfef33b6fb2c56e6.md
+✓ Uploaded: 182021thm_20261118_091254.docx/182021thm_20261118_091254.md
+
+--------------------------------------------------------------------------------
+[49/236] 182023thm_20261118_091153.docx/182023thm_20261118_091153.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\61d59409428b6055.md
+✓ Uploaded: 182023thm_20261118_091153.docx/182023thm_20261118_091153.md
+
+--------------------------------------------------------------------------------
+[50/236] 182026thm_20261118_085855.docx/182026thm_20261118_085855.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\0548f9bf8d4f509c.md
+✓ Uploaded: 182026thm_20261118_085855.docx/182026thm_20261118_085855.md
+
+--------------------------------------------------------------------------------
+[51/236] 192020thm_20261118_091341.docx/192020thm_20261118_091341.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1546040d360c23b9.md
+✓ Uploaded: 192020thm_20261118_091341.docx/192020thm_20261118_091341.md
+
+--------------------------------------------------------------------------------
+[52/236] 192021thm_20261118_091250.docx/192021thm_20261118_091250.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7cf51dc35248d454.md
+✓ Uploaded: 192021thm_20261118_091250.docx/192021thm_20261118_091250.md
+
+--------------------------------------------------------------------------------
+[53/236] 192025thm_20261118_090834.docx/192025thm_20261118_090834.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\426903e6fa35a707.md
+✓ Uploaded: 192025thm_20261118_090834.docx/192025thm_20261118_090834.md
+
+--------------------------------------------------------------------------------
+[54/236] 192026thm_20261118_085853.docx/192026thm_20261118_085853.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\49658c195df81ad0.md
+✓ Uploaded: 192026thm_20261118_085853.docx/192026thm_20261118_085853.md
+
+--------------------------------------------------------------------------------
+[55/236] 202025thm_20261118_090831.docx/202025thm_20261118_090831.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\f874711a55d648d9.md
+✓ Uploaded: 202025thm_20261118_090831.docx/202025thm_20261118_090831.md
+
+--------------------------------------------------------------------------------
+[56/236] 202026thm_20261118_085849.docx/202026thm_20261118_085849.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bc2f552c47fe0582.md
+✓ Uploaded: 202026thm_20261118_085849.docx/202026thm_20261118_085849.md
+
+--------------------------------------------------------------------------------
+[57/236] 212019thm_20261118_091459.docx/212019thm_20261118_091459.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7874d0d1ce060a6a.md
+✓ Uploaded: 212019thm_20261118_091459.docx/212019thm_20261118_091459.md
+
+--------------------------------------------------------------------------------
+[58/236] 212020thm_20261118_091338.docx/212020thm_20261118_091338.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\735f3f9fbca25ade.md
+✓ Uploaded: 212020thm_20261118_091338.docx/212020thm_20261118_091338.md
+
+--------------------------------------------------------------------------------
+[59/236] 212024thm_20261118_091117.docx/212024thm_20261118_091117.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d18b91cce3462388.md
+✓ Uploaded: 212024thm_20261118_091117.docx/212024thm_20261118_091117.md
+
+--------------------------------------------------------------------------------
+[60/236] 212025thm_20261118_090826.docx/212025thm_20261118_090826.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1c5b161b669608ce.md
+✓ Uploaded: 212025thm_20261118_090826.docx/212025thm_20261118_090826.md
+
+--------------------------------------------------------------------------------
+[61/236] 212026thm_20261118_085846.docx/212026thm_20261118_085846.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2e40ca9fcfff45c0.md
+✓ Uploaded: 212026thm_20261118_085846.docx/212026thm_20261118_085846.md
+
+--------------------------------------------------------------------------------
+[62/236] 222023thm_20261118_091149.docx/222023thm_20261118_091149.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9af2b2607231eff4.md
+✓ Uploaded: 222023thm_20261118_091149.docx/222023thm_20261118_091149.md
+
+--------------------------------------------------------------------------------
+[63/236] 222024thm_20261118_091113.docx/222024thm_20261118_091113.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\27de1dff8c852135.md
+✓ Uploaded: 222024thm_20261118_091113.docx/222024thm_20261118_091113.md
+
+--------------------------------------------------------------------------------
+[64/236] 222025thm_20261118_090823.docx/222025thm_20261118_090823.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\3dffa9479427bc28.md
+✓ Uploaded: 222025thm_20261118_090823.docx/222025thm_20261118_090823.md
+
+--------------------------------------------------------------------------------
+[65/236] 222026thm_20261118_085843.docx/222026thm_20261118_085843.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\80a2bd655d8d8159.md
+✓ Uploaded: 222026thm_20261118_085843.docx/222026thm_20261118_085843.md
+
+--------------------------------------------------------------------------------
+[66/236] 232025thm_20261118_090820.docx/232025thm_20261118_090820.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7a44b5d559dab8eb.md
+✓ Uploaded: 232025thm_20261118_090820.docx/232025thm_20261118_090820.md
+
+--------------------------------------------------------------------------------
+[67/236] 232026thm_20261118_085840.docx/232026thm_20261118_085840.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5bcc44b0dc72ed4b.md
+✓ Uploaded: 232026thm_20261118_085840.docx/232026thm_20261118_085840.md
+
+--------------------------------------------------------------------------------
+[68/236] 242019thm_20261118_091455.docx/242019thm_20261118_091455.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\bca2039056e92624.md
+✓ Uploaded: 242019thm_20261118_091455.docx/242019thm_20261118_091455.md
+
+--------------------------------------------------------------------------------
+[69/236] 242023thm_20261118_091146.docx/242023thm_20261118_091146.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\05ccc5363b4da3d6.md
+✓ Uploaded: 242023thm_20261118_091146.docx/242023thm_20261118_091146.md
+
+--------------------------------------------------------------------------------
+[70/236] 242025thm_20261118_090817.docx/242025thm_20261118_090817.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\792da1293aafe463.md
+✓ Uploaded: 242025thm_20261118_090817.docx/242025thm_20261118_090817.md
+
+--------------------------------------------------------------------------------
+[71/236] 242026thm_20261118_085837.docx/242026thm_20261118_085837.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e71f69a730de6eec.md
+✓ Uploaded: 242026thm_20261118_085837.docx/242026thm_20261118_085837.md
+
+--------------------------------------------------------------------------------
+[72/236] 252019thm_20261118_091452.docx/252019thm_20261118_091452.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\dc0cf7325abd61ae.md
+✓ Uploaded: 252019thm_20261118_091452.docx/252019thm_20261118_091452.md
+
+--------------------------------------------------------------------------------
+[73/236] 252025thm_20261118_090814.docx/252025thm_20261118_090814.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6df5a1bda944efd0.md
+✓ Uploaded: 252025thm_20261118_090814.docx/252025thm_20261118_090814.md
+
+--------------------------------------------------------------------------------
+[74/236] 252026thm_20261118_085834.docx/252026thm_20261118_085834.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8fd044dde96a024c.md
+✓ Uploaded: 252026thm_20261118_085834.docx/252026thm_20261118_085834.md
+
+--------------------------------------------------------------------------------
+[75/236] 262024thm_20261118_091110.docx/262024thm_20261118_091110.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5c84aae2be86f6be.md
+✓ Uploaded: 262024thm_20261118_091110.docx/262024thm_20261118_091110.md
+
+--------------------------------------------------------------------------------
+[76/236] 262025thm_20261118_090811.docx/262025thm_20261118_090811.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5062ac29197a087a.md
+✓ Uploaded: 262025thm_20261118_090811.docx/262025thm_20261118_090811.md
+
+--------------------------------------------------------------------------------
+[77/236] 262026thm_20261118_085831.docx/262026thm_20261118_085831.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\732be0c28bc0403d.md
+✓ Uploaded: 262026thm_20261118_085831.docx/262026thm_20261118_085831.md
+
+--------------------------------------------------------------------------------
+[78/236] 272021thm_20261118_091246.docx/272021thm_20261118_091246.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\78664da9f8ab4bd3.md
+✓ Uploaded: 272021thm_20261118_091246.docx/272021thm_20261118_091246.md
+
+--------------------------------------------------------------------------------
+[79/236] 272024thm_20261118_091107.docx/272024thm_20261118_091107.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\11a9e8b17b9cb529.md
+✓ Uploaded: 272024thm_20261118_091107.docx/272024thm_20261118_091107.md
+
+--------------------------------------------------------------------------------
+[80/236] 272025thm_20261118_090808.docx/272025thm_20261118_090808.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\20e7487c739823c4.md
+✓ Uploaded: 272025thm_20261118_090808.docx/272025thm_20261118_090808.md
+
+--------------------------------------------------------------------------------
+[81/236] 272026thm_20261118_085828.docx/272026thm_20261118_085828.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5f0b8905f76edeb0.md
+✓ Uploaded: 272026thm_20261118_085828.docx/272026thm_20261118_085828.md
+
+--------------------------------------------------------------------------------
+[82/236] 282021thm_20261118_091242.docx/282021thm_20261118_091242.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6e3b6d5761d47729.md
+✓ Uploaded: 282021thm_20261118_091242.docx/282021thm_20261118_091242.md
+
+--------------------------------------------------------------------------------
+[83/236] 282024thm_20261118_091104.docx/282024thm_20261118_091104.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\ee0a1ad7f3653097.md
+✓ Uploaded: 282024thm_20261118_091104.docx/282024thm_20261118_091104.md
+
+--------------------------------------------------------------------------------
+[84/236] 282025thm_20261118_090805.docx/282025thm_20261118_090805.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\092c62dacf21a085.md
+✓ Uploaded: 282025thm_20261118_090805.docx/282025thm_20261118_090805.md
+
+--------------------------------------------------------------------------------
+[85/236] 282026thm_20261118_085825.docx/282026thm_20261118_085825.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4723d059db3076cc.md
+✓ Uploaded: 282026thm_20261118_085825.docx/282026thm_20261118_085825.md
+
+--------------------------------------------------------------------------------
+[86/236] 292025thm_20261118_090802.docx/292025thm_20261118_090802.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e09e6023ff02d47c.md
+✓ Uploaded: 292025thm_20261118_090802.docx/292025thm_20261118_090802.md
+
+--------------------------------------------------------------------------------
+[87/236] 292026thm_20261118_085822.docx/292026thm_20261118_085822.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2ffe4cecfbb9c540.md
+✓ Uploaded: 292026thm_20261118_085822.docx/292026thm_20261118_085822.md
+
+--------------------------------------------------------------------------------
+[88/236] 302024thm_20261118_091101.docx/302024thm_20261118_091101.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8287056b2646194f.md
+✓ Uploaded: 302024thm_20261118_091101.docx/302024thm_20261118_091101.md
+
+--------------------------------------------------------------------------------
+[89/236] 302025thm_20261118_090759.docx/302025thm_20261118_090759.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\94271120af765bfa.md
+✓ Uploaded: 302025thm_20261118_090759.docx/302025thm_20261118_090759.md
+
+--------------------------------------------------------------------------------
+[90/236] 302026thm_20261118_085815.docx/302026thm_20261118_085815.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6177bd903cf851bd.md
+✓ Uploaded: 302026thm_20261118_085815.docx/302026thm_20261118_085815.md
+
+--------------------------------------------------------------------------------
+[91/236] 312020thm_20261118_091334.docx/312020thm_20261118_091334.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a71b34042d7f510a.md
+✓ Uploaded: 312020thm_20261118_091334.docx/312020thm_20261118_091334.md
+
+--------------------------------------------------------------------------------
+[92/236] 312025thm_20261118_090756.docx/312025thm_20261118_090756.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eab0a3e41788b4ab.md
+✓ Uploaded: 312025thm_20261118_090756.docx/312025thm_20261118_090756.md
+
+--------------------------------------------------------------------------------
+[93/236] 312026thm_20261118_085819.docx/312026thm_20261118_085819.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d70b991113063da5.md
+✓ Uploaded: 312026thm_20261118_085819.docx/312026thm_20261118_085819.md
+
+--------------------------------------------------------------------------------
+[94/236] 322019thm_20261118_091449.docx/322019thm_20261118_091449.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a661bb12077f05c6.md
+✓ Uploaded: 322019thm_20261118_091449.docx/322019thm_20261118_091449.md
+
+--------------------------------------------------------------------------------
+[95/236] 322025thm_20261118_090752.docx/322025thm_20261118_090752.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4397363630886a64.md
+✓ Uploaded: 322025thm_20261118_090752.docx/322025thm_20261118_090752.md
+
+--------------------------------------------------------------------------------
+[96/236] 322026thm_20261118_085812.docx/322026thm_20261118_085812.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6c93c5fb00d01669.md
+✓ Uploaded: 322026thm_20261118_085812.docx/322026thm_20261118_085812.md
+
+--------------------------------------------------------------------------------
+[97/236] 332025thm_20261118_090749.docx/332025thm_20261118_090749.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5d0e44fca167eb18.md
+✓ Uploaded: 332025thm_20261118_090749.docx/332025thm_20261118_090749.md
+
+--------------------------------------------------------------------------------
+[98/236] 332026thm_20261118_085809.docx/332026thm_20261118_085809.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\69fffc945f3cb4c0.md
+✓ Uploaded: 332026thm_20261118_085809.docx/332026thm_20261118_085809.md
+
+--------------------------------------------------------------------------------
+[99/236] 342021thm_20261118_091239.docx/342021thm_20261118_091239.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\26fbbfa6dc68782a.md
+✓ Uploaded: 342021thm_20261118_091239.docx/342021thm_20261118_091239.md
+
+--------------------------------------------------------------------------------
+[100/236] 342025thm_20261118_090746.docx/342025thm_20261118_090746.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5c77a882488123bf.md
+✓ Uploaded: 342025thm_20261118_090746.docx/342025thm_20261118_090746.md
+
+--------------------------------------------------------------------------------
+[101/236] 342026thm_20261118_085806.docx/342026thm_20261118_085806.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b551d7ec7fa9728d.md
+✓ Uploaded: 342026thm_20261118_085806.docx/342026thm_20261118_085806.md
+
+--------------------------------------------------------------------------------
+[102/236] 352020thm_20261118_091330.docx/352020thm_20261118_091330.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\546eddba3e28529b.md
+✓ Uploaded: 352020thm_20261118_091330.docx/352020thm_20261118_091330.md
+
+--------------------------------------------------------------------------------
+[103/236] 352025thm_20261118_090743.docx/352025thm_20261118_090743.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6aaab64486d66df0.md
+✓ Uploaded: 352025thm_20261118_090743.docx/352025thm_20261118_090743.md
+
+--------------------------------------------------------------------------------
+[104/236] 352026thm_20261118_085803.docx/352026thm_20261118_085803.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c2ba98e20bfe6e9a.md
+✓ Uploaded: 352026thm_20261118_085803.docx/352026thm_20261118_085803.md
+
+--------------------------------------------------------------------------------
+[105/236] 362019thm_20261118_091446.docx/362019thm_20261118_091446.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\dba8b751a21649cb.md
+✓ Uploaded: 362019thm_20261118_091446.docx/362019thm_20261118_091446.md
+
+--------------------------------------------------------------------------------
+[106/236] 362024thm_20261118_091057.docx/362024thm_20261118_091057.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\10d0cfe6c9e5b91d.md
+✓ Uploaded: 362024thm_20261118_091057.docx/362024thm_20261118_091057.md
+
+--------------------------------------------------------------------------------
+[107/236] 362025thm_20261118_090740.docx/362025thm_20261118_090740.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eafb83f5e63cc0ca.md
+✓ Uploaded: 362025thm_20261118_090740.docx/362025thm_20261118_090740.md
+
+--------------------------------------------------------------------------------
+[108/236] 362026thm_20261118_085800.docx/362026thm_20261118_085800.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\cabeca2858ac2dcc.md
+✓ Uploaded: 362026thm_20261118_085800.docx/362026thm_20261118_085800.md
+
+--------------------------------------------------------------------------------
+[109/236] 372020thm_20261118_091327.docx/372020thm_20261118_091327.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b423c819a1556c78.md
+✓ Uploaded: 372020thm_20261118_091327.docx/372020thm_20261118_091327.md
+
+--------------------------------------------------------------------------------
+[110/236] 372025thm_20261118_090737.docx/372025thm_20261118_090737.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7822d58728e149e4.md
+✓ Uploaded: 372025thm_20261118_090737.docx/372025thm_20261118_090737.md
+
+--------------------------------------------------------------------------------
+[111/236] 372026thm_20261118_085757.docx/372026thm_20261118_085757.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a64570798f9acf7b.md
+✓ Uploaded: 372026thm_20261118_085757.docx/372026thm_20261118_085757.md
+
+--------------------------------------------------------------------------------
+[112/236] 382025thm_20261118_090734.docx/382025thm_20261118_090734.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a3aee33d3bb3e492.md
+✓ Uploaded: 382025thm_20261118_090734.docx/382025thm_20261118_090734.md
+
+--------------------------------------------------------------------------------
+[113/236] 382026thm_20261118_085753.docx/382026thm_20261118_085753.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\52500e6b5c90aa69.md
+✓ Uploaded: 382026thm_20261118_085753.docx/382026thm_20261118_085753.md
+
+--------------------------------------------------------------------------------
+[114/236] 392023thm_20261118_091143.docx/392023thm_20261118_091143.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\fd291bfdae20cb84.md
+✓ Uploaded: 392023thm_20261118_091143.docx/392023thm_20261118_091143.md
+
+--------------------------------------------------------------------------------
+[115/236] 392025thm_20261118_090731.docx/392025thm_20261118_090731.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4c659ad195168b89.md
+✓ Uploaded: 392025thm_20261118_090731.docx/392025thm_20261118_090731.md
+
+--------------------------------------------------------------------------------
+[116/236] 392026thm_20261118_085750.docx/392026thm_20261118_085750.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\49b4d2a62798e2fb.md
+✓ Uploaded: 392026thm_20261118_085750.docx/392026thm_20261118_085750.md
+
+--------------------------------------------------------------------------------
+[117/236] 402025thm_20261118_090728.docx/402025thm_20261118_090728.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\64f3c6283bf204b0.md
+✓ Uploaded: 402025thm_20261118_090728.docx/402025thm_20261118_090728.md
+
+--------------------------------------------------------------------------------
+[118/236] 402026thm_20261118_085747.docx/402026thm_20261118_085747.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d110e1698f75769e.md
+✓ Uploaded: 402026thm_20261118_085747.docx/402026thm_20261118_085747.md
+
+--------------------------------------------------------------------------------
+[119/236] 412025thm_20261118_090725.docx/412025thm_20261118_090725.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c724ceafb5508ce7.md
+✓ Uploaded: 412025thm_20261118_090725.docx/412025thm_20261118_090725.md
+
+--------------------------------------------------------------------------------
+[120/236] 412026thm_20261118_085741.docx/412026thm_20261118_085741.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a637df4ecf5f8b66.md
+✓ Uploaded: 412026thm_20261118_085741.docx/412026thm_20261118_085741.md
+
+--------------------------------------------------------------------------------
+[121/236] 422019thm_20261118_091443.docx/422019thm_20261118_091443.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\0d8eff1f453c7e66.md
+✓ Uploaded: 422019thm_20261118_091443.docx/422019thm_20261118_091443.md
+
+--------------------------------------------------------------------------------
+[122/236] 422020thm_20261118_091324.docx/422020thm_20261118_091324.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\de05d1e57ee54cb4.md
+✓ Uploaded: 422020thm_20261118_091324.docx/422020thm_20261118_091324.md
+
+--------------------------------------------------------------------------------
+[123/236] 422026thm_20261118_085738.docx/422026thm_20261118_085738.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\ca0ae88406ec9570.md
+✓ Uploaded: 422026thm_20261118_085738.docx/422026thm_20261118_085738.md
+
+--------------------------------------------------------------------------------
+[124/236] 432024thm_20261118_091054.docx/432024thm_20261118_091054.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\49cb2b465c8795e1.md
+✓ Uploaded: 432024thm_20261118_091054.docx/432024thm_20261118_091054.md
+
+--------------------------------------------------------------------------------
+[125/236] 432026thm_20261118_085735.docx/432026thm_20261118_085735.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\713e7ec68c1a50d3.md
+✓ Uploaded: 432026thm_20261118_085735.docx/432026thm_20261118_085735.md
+
+--------------------------------------------------------------------------------
+[126/236] 442021thm_20261118_091236.docx/442021thm_20261118_091236.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5d44c62016555549.md
+✓ Uploaded: 442021thm_20261118_091236.docx/442021thm_20261118_091236.md
+
+--------------------------------------------------------------------------------
+[127/236] 442025thm_20261118_090722.docx/442025thm_20261118_090722.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d83c60f227bc8853.md
+✓ Uploaded: 442025thm_20261118_090722.docx/442025thm_20261118_090722.md
+
+--------------------------------------------------------------------------------
+[128/236] 442026thm_20261118_085732.docx/442026thm_20261118_085732.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c02dd57dfcdb8641.md
+✓ Uploaded: 442026thm_20261118_085732.docx/442026thm_20261118_085732.md
+
+--------------------------------------------------------------------------------
+[129/236] 452019thm_20261118_091434.docx/452019thm_20261118_091434.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5aee6554eccd2945.md
+✓ Uploaded: 452019thm_20261118_091434.docx/452019thm_20261118_091434.md
+
+--------------------------------------------------------------------------------
+[130/236] 452024thm_20261118_091051.docx/452024thm_20261118_091051.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\ece15a748ee5fd26.md
+✓ Uploaded: 452024thm_20261118_091051.docx/452024thm_20261118_091051.md
+
+--------------------------------------------------------------------------------
+[131/236] 452025thm_20261118_090718.docx/452025thm_20261118_090718.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\02335a17d12d65b5.md
+✓ Uploaded: 452025thm_20261118_090718.docx/452025thm_20261118_090718.md
+
+--------------------------------------------------------------------------------
+[132/236] 452026thm_20261118_085729.docx/452026thm_20261118_085729.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\3cfa521c153406fd.md
+✓ Uploaded: 452026thm_20261118_085729.docx/452026thm_20261118_085729.md
+
+--------------------------------------------------------------------------------
+[133/236] 462019thm_20261118_091430.docx/462019thm_20261118_091430.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\06f0c2d428a5b750.md
+✓ Uploaded: 462019thm_20261118_091430.docx/462019thm_20261118_091430.md
+
+--------------------------------------------------------------------------------
+[134/236] 462025thm_20261118_090716.docx/462025thm_20261118_090716.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8c49140ebd3d76d7.md
+✓ Uploaded: 462025thm_20261118_090716.docx/462025thm_20261118_090716.md
+
+--------------------------------------------------------------------------------
+[135/236] 462026thm_20261118_085725.docx/462026thm_20261118_085725.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d003cfb28bac56c2.md
+✓ Uploaded: 462026thm_20261118_085725.docx/462026thm_20261118_085725.md
+
+--------------------------------------------------------------------------------
+[136/236] 472019thm_20261118_091426.docx/472019thm_20261118_091426.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c68480bcd623b8de.md
+✓ Uploaded: 472019thm_20261118_091426.docx/472019thm_20261118_091426.md
+
+--------------------------------------------------------------------------------
+[137/236] 472021thm_20261118_091233.docx/472021thm_20261118_091233.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2ea3373b0ae9914d.md
+✓ Uploaded: 472021thm_20261118_091233.docx/472021thm_20261118_091233.md
+
+--------------------------------------------------------------------------------
+[138/236] 472026thm_20261118_085721.docx/472026thm_20261118_085721.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c3395bac402d258f.md
+✓ Uploaded: 472026thm_20261118_085721.docx/472026thm_20261118_085721.md
+
+--------------------------------------------------------------------------------
+[139/236] 482021thm_20261118_091230.docx/482021thm_20261118_091230.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4c9ef8915f5f47e9.md
+✓ Uploaded: 482021thm_20261118_091230.docx/482021thm_20261118_091230.md
+
+--------------------------------------------------------------------------------
+[140/236] 482024thm_20261118_091048.docx/482024thm_20261118_091048.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c48b3f224f8782dd.md
+✓ Uploaded: 482024thm_20261118_091048.docx/482024thm_20261118_091048.md
+
+--------------------------------------------------------------------------------
+[141/236] 482025thm_20261118_090712.docx/482025thm_20261118_090712.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9b9460348cac6a5a.md
+✓ Uploaded: 482025thm_20261118_090712.docx/482025thm_20261118_090712.md
+
+--------------------------------------------------------------------------------
+[142/236] 482026thm_20261118_085718.docx/482026thm_20261118_085718.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8a985ddc3edee6ff.md
+✓ Uploaded: 482026thm_20261118_085718.docx/482026thm_20261118_085718.md
+
+--------------------------------------------------------------------------------
+[143/236] 492019thm_20261118_091423.docx/492019thm_20261118_091423.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\c1c63786fef84adf.md
+✓ Uploaded: 492019thm_20261118_091423.docx/492019thm_20261118_091423.md
+
+--------------------------------------------------------------------------------
+[144/236] 492020thm_20261118_091321.docx/492020thm_20261118_091321.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9e3c3e1e7ba5e260.md
+✓ Uploaded: 492020thm_20261118_091321.docx/492020thm_20261118_091321.md
+
+--------------------------------------------------------------------------------
+[145/236] 492021thm_20261118_091226.docx/492021thm_20261118_091226.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2dfde04209e39823.md
+✓ Uploaded: 492021thm_20261118_091226.docx/492021thm_20261118_091226.md
+
+--------------------------------------------------------------------------------
+[146/236] 492025thm_20261118_090709.docx/492025thm_20261118_090709.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\799d2395c923b5d6.md
+✓ Uploaded: 492025thm_20261118_090709.docx/492025thm_20261118_090709.md
+
+--------------------------------------------------------------------------------
+[147/236] 492026thm_20261118_085716.docx/492026thm_20261118_085716.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\03c2e4167c2f3be6.md
+✓ Uploaded: 492026thm_20261118_085716.docx/492026thm_20261118_085716.md
+
+--------------------------------------------------------------------------------
+[148/236] 502025thm_20261118_090706.docx/502025thm_20261118_090706.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2d9799a03a1b6e73.md
+✓ Uploaded: 502025thm_20261118_090706.docx/502025thm_20261118_090706.md
+
+--------------------------------------------------------------------------------
+[149/236] 502026thm_20261118_085712.docx/502026thm_20261118_085712.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\37ce83e4a1873315.md
+✓ Uploaded: 502026thm_20261118_085712.docx/502026thm_20261118_085712.md
+
+--------------------------------------------------------------------------------
+[150/236] 512019thm_20261118_091420.docx/512019thm_20261118_091420.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d8f9db0117d2843f.md
+✓ Uploaded: 512019thm_20261118_091420.docx/512019thm_20261118_091420.md
+
+--------------------------------------------------------------------------------
+[151/236] 512026thm_20261118_085708.docx/512026thm_20261118_085708.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\0de2b615368d62fd.md
+✓ Uploaded: 512026thm_20261118_085708.docx/512026thm_20261118_085708.md
+
+--------------------------------------------------------------------------------
+[152/236] 522025thm_20261118_090702.docx/522025thm_20261118_090702.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\73184631e5cb297b.md
+✓ Uploaded: 522025thm_20261118_090702.docx/522025thm_20261118_090702.md
+
+--------------------------------------------------------------------------------
+[153/236] 522026thm_20261118_085704.docx/522026thm_20261118_085704.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\86b1918d310c6f24.md
+✓ Uploaded: 522026thm_20261118_085704.docx/522026thm_20261118_085704.md
+
+--------------------------------------------------------------------------------
+[154/236] 532025thm_20261118_090659.docx/532025thm_20261118_090659.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\5aa1bb37ee32d0e2.md
+✓ Uploaded: 532025thm_20261118_090659.docx/532025thm_20261118_090659.md
+
+--------------------------------------------------------------------------------
+[155/236] 532026thm_20261118_085701.docx/532026thm_20261118_085701.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8678fb595134b56e.md
+✓ Uploaded: 532026thm_20261118_085701.docx/532026thm_20261118_085701.md
+
+--------------------------------------------------------------------------------
+[156/236] 542024thm_20261118_091044.docx/542024thm_20261118_091044.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\683bcd56bded199a.md
+✓ Uploaded: 542024thm_20261118_091044.docx/542024thm_20261118_091044.md
+
+--------------------------------------------------------------------------------
+[157/236] 542025thm_20261118_090656.docx/542025thm_20261118_090656.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b550a2e1294efd67.md
+✓ Uploaded: 542025thm_20261118_090656.docx/542025thm_20261118_090656.md
+
+--------------------------------------------------------------------------------
+[158/236] 542026thm_20261118_085658.docx/542026thm_20261118_085658.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\adb70f8bd315163b.md
+✓ Uploaded: 542026thm_20261118_085658.docx/542026thm_20261118_085658.md
+
+--------------------------------------------------------------------------------
+[159/236] 552024thm_20261118_091041.docx/552024thm_20261118_091041.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d159937fe4700745.md
+✓ Uploaded: 552024thm_20261118_091041.docx/552024thm_20261118_091041.md
+
+--------------------------------------------------------------------------------
+[160/236] 552025thm_20261118_090424.docx/552025thm_20261118_090424.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\404e347bbe192604.md
+✓ Uploaded: 552025thm_20261118_090424.docx/552025thm_20261118_090424.md
+
+--------------------------------------------------------------------------------
+[161/236] 552026thm_20261118_085654.docx/552026thm_20261118_085654.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e25e8dc11b9c366a.md
+✓ Uploaded: 552026thm_20261118_085654.docx/552026thm_20261118_085654.md
+
+--------------------------------------------------------------------------------
+[162/236] 562019thm_20261118_091417.docx/562019thm_20261118_091417.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\171c40c162bed7b8.md
+✓ Uploaded: 562019thm_20261118_091417.docx/562019thm_20261118_091417.md
+
+--------------------------------------------------------------------------------
+[163/236] 562020thm_20261118_091317.docx/562020thm_20261118_091317.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\09ccba280003d5cf.md
+✓ Uploaded: 562020thm_20261118_091317.docx/562020thm_20261118_091317.md
+
+--------------------------------------------------------------------------------
+[164/236] 562025thm_20261118_090421.docx/562025thm_20261118_090421.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\eb20c2c5f81b352e.md
+✓ Uploaded: 562025thm_20261118_090421.docx/562025thm_20261118_090421.md
+
+--------------------------------------------------------------------------------
+[165/236] 562026thm_20261118_085651.docx/562026thm_20261118_085651.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\61e9dd6b5ef76ff2.md
+✓ Uploaded: 562026thm_20261118_085651.docx/562026thm_20261118_085651.md
+
+--------------------------------------------------------------------------------
+[166/236] 572026thm_20261118_085648.docx/572026thm_20261118_085648.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\821308d1024917e8.md
+✓ Uploaded: 572026thm_20261118_085648.docx/572026thm_20261118_085648.md
+
+--------------------------------------------------------------------------------
+[167/236] 582024thm_20261118_091019.docx/582024thm_20261118_091019.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b9c23ae5357f40d8.md
+✓ Uploaded: 582024thm_20261118_091019.docx/582024thm_20261118_091019.md
+
+--------------------------------------------------------------------------------
+[168/236] 582025thm_20261118_090418.docx/582025thm_20261118_090418.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\db904cb4e022c0b5.md
+✓ Uploaded: 582025thm_20261118_090418.docx/582025thm_20261118_090418.md
+
+--------------------------------------------------------------------------------
+[169/236] 582026thm_20261118_085645.docx/582026thm_20261118_085645.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\f37f6e385493bea6.md
+✓ Uploaded: 582026thm_20261118_085645.docx/582026thm_20261118_085645.md
+
+--------------------------------------------------------------------------------
+[170/236] 592020thm_20261118_091314.docx/592020thm_20261118_091314.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\689852c83151f069.md
+✓ Uploaded: 592020thm_20261118_091314.docx/592020thm_20261118_091314.md
+
+--------------------------------------------------------------------------------
+[171/236] 592024thm_20261118_091015.docx/592024thm_20261118_091015.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\66537ecff8cbec93.md
+✓ Uploaded: 592024thm_20261118_091015.docx/592024thm_20261118_091015.md
+
+--------------------------------------------------------------------------------
+[172/236] 592025thm_20261118_090415.docx/592025thm_20261118_090415.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7e870f34487addcd.md
+✓ Uploaded: 592025thm_20261118_090415.docx/592025thm_20261118_090415.md
+
+--------------------------------------------------------------------------------
+[173/236] 592026thm_20261118_085643.docx/592026thm_20261118_085643.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\657d277b22b80012.md
+✓ Uploaded: 592026thm_20261118_085643.docx/592026thm_20261118_085643.md
+
+--------------------------------------------------------------------------------
+[174/236] 602019thm_20261118_091414.docx/602019thm_20261118_091414.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7e413dcb253a53df.md
+✓ Uploaded: 602019thm_20261118_091414.docx/602019thm_20261118_091414.md
+
+--------------------------------------------------------------------------------
+[175/236] 602024thm_20261118_091012.docx/602024thm_20261118_091012.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\354f0252f4677bba.md
+✓ Uploaded: 602024thm_20261118_091012.docx/602024thm_20261118_091012.md
+
+--------------------------------------------------------------------------------
+[176/236] 602025thm_20261118_090410.docx/602025thm_20261118_090410.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a0b9b5a3257fe0f5.md
+✓ Uploaded: 602025thm_20261118_090410.docx/602025thm_20261118_090410.md
+
+--------------------------------------------------------------------------------
+[177/236] 602026thm_20261118_085521.docx/602026thm_20261118_085521.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7d5a71e98f3ddf5f.md
+✓ Uploaded: 602026thm_20261118_085521.docx/602026thm_20261118_085521.md
+
+--------------------------------------------------------------------------------
+[178/236] 612025thm_20261118_090018.docx/612025thm_20261118_090018.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2f347b373b77f32e.md
+✓ Uploaded: 612025thm_20261118_090018.docx/612025thm_20261118_090018.md
+
+--------------------------------------------------------------------------------
+[179/236] 612026thm_20261118_085639.docx/612026thm_20261118_085639.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2d8bf8ad595b6f77.md
+✓ Uploaded: 612026thm_20261118_085639.docx/612026thm_20261118_085639.md
+
+--------------------------------------------------------------------------------
+[180/236] 622019thm_20261118_091410.docx/622019thm_20261118_091410.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a0426e88ac05d35a.md
+✓ Uploaded: 622019thm_20261118_091410.docx/622019thm_20261118_091410.md
+
+--------------------------------------------------------------------------------
+[181/236] 622021thm_20261118_091223.docx/622021thm_20261118_091223.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b972bc957e8ac9be.md
+✓ Uploaded: 622021thm_20261118_091223.docx/622021thm_20261118_091223.md
+
+--------------------------------------------------------------------------------
+[182/236] 622025thm_20261118_090009.docx/622025thm_20261118_090009.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e755c77aae3231c8.md
+✓ Uploaded: 622025thm_20261118_090009.docx/622025thm_20261118_090009.md
+
+--------------------------------------------------------------------------------
+[183/236] 622026thm_20261118_085636.docx/622026thm_20261118_085636.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\fb3c06b0d8fd48be.md
+✓ Uploaded: 622026thm_20261118_085636.docx/622026thm_20261118_085636.md
+
+--------------------------------------------------------------------------------
+[184/236] 632019thm_20261118_091407.docx/632019thm_20261118_091407.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\aaa7c338143c274b.md
+✓ Uploaded: 632019thm_20261118_091407.docx/632019thm_20261118_091407.md
+
+--------------------------------------------------------------------------------
+[185/236] 632021thm_20261118_091219.docx/632021thm_20261118_091219.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6ed5d6a144b87f6a.md
+✓ Uploaded: 632021thm_20261118_091219.docx/632021thm_20261118_091219.md
+
+--------------------------------------------------------------------------------
+[186/236] 632024thm_20261118_091009.docx/632024thm_20261118_091009.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8210acedab6cb4ce.md
+✓ Uploaded: 632024thm_20261118_091009.docx/632024thm_20261118_091009.md
+
+--------------------------------------------------------------------------------
+[187/236] 632025thm_20261118_090006.docx/632025thm_20261118_090006.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\cb53d8aa6a9676cf.md
+✓ Uploaded: 632025thm_20261118_090006.docx/632025thm_20261118_090006.md
+
+--------------------------------------------------------------------------------
+[188/236] 632026thm_20261118_085633.docx/632026thm_20261118_085633.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\09abada29e310260.md
+✓ Uploaded: 632026thm_20261118_085633.docx/632026thm_20261118_085633.md
+
+--------------------------------------------------------------------------------
+[189/236] 642019thm_20261118_091404.docx/642019thm_20261118_091404.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\82e9e768a7afd97c.md
+✓ Uploaded: 642019thm_20261118_091404.docx/642019thm_20261118_091404.md
+
+--------------------------------------------------------------------------------
+[190/236] 642025thm_20261118_090003.docx/642025thm_20261118_090003.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\f4094acb2f6357ff.md
+✓ Uploaded: 642025thm_20261118_090003.docx/642025thm_20261118_090003.md
+
+--------------------------------------------------------------------------------
+[191/236] 642026thm_20261118_085630.docx/642026thm_20261118_085630.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\74f77ee02e4c39b7.md
+✓ Uploaded: 642026thm_20261118_085630.docx/642026thm_20261118_085630.md
+
+--------------------------------------------------------------------------------
+[192/236] 652019thm_20261118_091401.docx/652019thm_20261118_091401.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7b543a7ceb70d1cf.md
+✓ Uploaded: 652019thm_20261118_091401.docx/652019thm_20261118_091401.md
+
+--------------------------------------------------------------------------------
+[193/236] 652024thm_20261118_091005.docx/652024thm_20261118_091005.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\838b36d2159a4879.md
+✓ Uploaded: 652024thm_20261118_091005.docx/652024thm_20261118_091005.md
+
+--------------------------------------------------------------------------------
+[194/236] 652025thm_20261118_085959.docx/652025thm_20261118_085959.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\b41ad9791740f294.md
+✓ Uploaded: 652025thm_20261118_085959.docx/652025thm_20261118_085959.md
+
+--------------------------------------------------------------------------------
+[195/236] 652026thm_20261118_085518.docx/652026thm_20261118_085518.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d97b9a8150f86664.md
+✓ Uploaded: 652026thm_20261118_085518.docx/652026thm_20261118_085518.md
+
+--------------------------------------------------------------------------------
+[196/236] 662019thm_20261118_091358.docx/662019thm_20261118_091358.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\aaedf68a1e7482af.md
+✓ Uploaded: 662019thm_20261118_091358.docx/662019thm_20261118_091358.md
+
+--------------------------------------------------------------------------------
+[197/236] 662024thm_20261118_091002.docx/662024thm_20261118_091002.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1ef4297a130558b4.md
+✓ Uploaded: 662024thm_20261118_091002.docx/662024thm_20261118_091002.md
+
+--------------------------------------------------------------------------------
+[198/236] 662025thm_20261118_085956.docx/662025thm_20261118_085956.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\87143bb84387d4ac.md
+✓ Uploaded: 662025thm_20261118_085956.docx/662025thm_20261118_085956.md
+
+--------------------------------------------------------------------------------
+[199/236] 662026thm_20261118_085515.docx/662026thm_20261118_085515.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8634fc6b06686a6e.md
+✓ Uploaded: 662026thm_20261118_085515.docx/662026thm_20261118_085515.md
+
+--------------------------------------------------------------------------------
+[200/236] 672019thm_20261118_091355.docx/672019thm_20261118_091355.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\25da1614b82316e1.md
+✓ Uploaded: 672019thm_20261118_091355.docx/672019thm_20261118_091355.md
+
+--------------------------------------------------------------------------------
+[201/236] 672026thm_20261118_085511.docx/672026thm_20261118_085511.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4699df832a3d6e85.md
+✓ Uploaded: 672026thm_20261118_085511.docx/672026thm_20261118_085511.md
+
+--------------------------------------------------------------------------------
+[202/236] 682024thm_20261118_090959.docx/682024thm_20261118_090959.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\cb0f9988238fa92a.md
+✓ Uploaded: 682024thm_20261118_090959.docx/682024thm_20261118_090959.md
+
+--------------------------------------------------------------------------------
+[203/236] 682026thm_20261118_085627.docx/682026thm_20261118_085627.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\04a7607e3d9743fc.md
+✓ Uploaded: 682026thm_20261118_085627.docx/682026thm_20261118_085627.md
+
+--------------------------------------------------------------------------------
+[204/236] 692020thm_20261118_091311.docx/692020thm_20261118_091311.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\f30d1fb1144acdc8.md
+✓ Uploaded: 692020thm_20261118_091311.docx/692020thm_20261118_091311.md
+
+--------------------------------------------------------------------------------
+[205/236] 692024thm_20261118_090955.docx/692024thm_20261118_090955.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d4f3c0d61098ff1b.md
+✓ Uploaded: 692024thm_20261118_090955.docx/692024thm_20261118_090955.md
+
+--------------------------------------------------------------------------------
+[206/236] 692026thm_20261118_085624.docx/692026thm_20261118_085624.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d83377f56456f121.md
+✓ Uploaded: 692026thm_20261118_085624.docx/692026thm_20261118_085624.md
+
+--------------------------------------------------------------------------------
+[207/236] 702024thm_20261118_090952.docx/702024thm_20261118_090952.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\abfbda05856fe846.md
+✓ Uploaded: 702024thm_20261118_090952.docx/702024thm_20261118_090952.md
+
+--------------------------------------------------------------------------------
+[208/236] 702026thm_20261118_085611.docx/702026thm_20261118_085611.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1b61815ddf9f5449.md
+✓ Uploaded: 702026thm_20261118_085611.docx/702026thm_20261118_085611.md
+
+--------------------------------------------------------------------------------
+[209/236] 712024thm_20261118_090949.docx/712024thm_20261118_090949.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9d5c3836f4686698.md
+✓ Uploaded: 712024thm_20261118_090949.docx/712024thm_20261118_090949.md
+
+--------------------------------------------------------------------------------
+[210/236] 712026thm_20261118_085608.docx/712026thm_20261118_085608.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\213b7bd6633116f7.md
+✓ Uploaded: 712026thm_20261118_085608.docx/712026thm_20261118_085608.md
+
+--------------------------------------------------------------------------------
+[211/236] 722024thm_20261118_090945.docx/722024thm_20261118_090945.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\4745e034fd7475c7.md
+✓ Uploaded: 722024thm_20261118_090945.docx/722024thm_20261118_090945.md
+
+--------------------------------------------------------------------------------
+[212/236] 722026thm_20261118_085605.docx/722026thm_20261118_085605.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\3c4da5285bf41470.md
+✓ Uploaded: 722026thm_20261118_085605.docx/722026thm_20261118_085605.md
+
+--------------------------------------------------------------------------------
+[213/236] 732026thm_20261118_085602.docx/732026thm_20261118_085602.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6a7ee39c60e93a34.md
+✓ Uploaded: 732026thm_20261118_085602.docx/732026thm_20261118_085602.md
+
+--------------------------------------------------------------------------------
+[214/236] 742024thm_20261118_090942.docx/742024thm_20261118_090942.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\af6e533bf901ad1c.md
+✓ Uploaded: 742024thm_20261118_090942.docx/742024thm_20261118_090942.md
+
+--------------------------------------------------------------------------------
+[215/236] 742026thm_20261118_085559.docx/742026thm_20261118_085559.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\7fc5997ee3b42781.md
+✓ Uploaded: 742026thm_20261118_085559.docx/742026thm_20261118_085559.md
+
+--------------------------------------------------------------------------------
+[216/236] 752026thm_20261118_085500.docx/752026thm_20261118_085500.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\8dea108450354728.md
+✓ Uploaded: 752026thm_20261118_085500.docx/752026thm_20261118_085500.md
+
+--------------------------------------------------------------------------------
+[217/236] 762020thm_20261118_091307.docx/762020thm_20261118_091307.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\d793848dcc2175f9.md
+✓ Uploaded: 762020thm_20261118_091307.docx/762020thm_20261118_091307.md
+
+--------------------------------------------------------------------------------
+[218/236] 762024thm_20261118_090937.docx/762024thm_20261118_090937.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9a11af510668ea10.md
+✓ Uploaded: 762024thm_20261118_090937.docx/762024thm_20261118_090937.md
+
+--------------------------------------------------------------------------------
+[219/236] 762026thm_20261118_085555.docx/762026thm_20261118_085555.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\754a3125902d64bd.md
+✓ Uploaded: 762026thm_20261118_085555.docx/762026thm_20261118_085555.md
+
+--------------------------------------------------------------------------------
+[220/236] 772026thm_20261118_085552.docx/772026thm_20261118_085552.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a839154132b5b60c.md
+✓ Uploaded: 772026thm_20261118_085552.docx/772026thm_20261118_085552.md
+
+--------------------------------------------------------------------------------
+[221/236] 782020thm_20261118_091304.docx/782020thm_20261118_091304.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9407995dac162206.md
+✓ Uploaded: 782020thm_20261118_091304.docx/782020thm_20261118_091304.md
+
+--------------------------------------------------------------------------------
+[222/236] 782021thm_20261118_091216.docx/782021thm_20261118_091216.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a0f6d11382cb2c7e.md
+✓ Uploaded: 782021thm_20261118_091216.docx/782021thm_20261118_091216.md
+
+--------------------------------------------------------------------------------
+[223/236] 782024thm_20261118_090933.docx/782024thm_20261118_090933.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\34d2b6fc0e3ad8bc.md
+✓ Uploaded: 782024thm_20261118_090933.docx/782024thm_20261118_090933.md
+
+--------------------------------------------------------------------------------
+[224/236] 782026thm_20261118_085548.docx/782026thm_20261118_085548.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e3b94f82f68e8807.md
+✓ Uploaded: 782026thm_20261118_085548.docx/782026thm_20261118_085548.md
+
+--------------------------------------------------------------------------------
+[225/236] 792021thm_20261118_091213.docx/792021thm_20261118_091213.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\6afa3787b1eee5a2.md
+✓ Uploaded: 792021thm_20261118_091213.docx/792021thm_20261118_091213.md
+
+--------------------------------------------------------------------------------
+[226/236] 792024thm_20261118_090928.docx/792024thm_20261118_090928.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\388d3ea334a099de.md
+✓ Uploaded: 792024thm_20261118_090928.docx/792024thm_20261118_090928.md
+
+--------------------------------------------------------------------------------
+[227/236] 792026thm_20261118_085545.docx/792026thm_20261118_085545.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\a803b0f23151bf7b.md
+✓ Uploaded: 792026thm_20261118_085545.docx/792026thm_20261118_085545.md
+
+--------------------------------------------------------------------------------
+[228/236] 802026thm_20261118_085541.docx/802026thm_20261118_085541.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\dbaa239c38fcdfff.md
+✓ Uploaded: 802026thm_20261118_085541.docx/802026thm_20261118_085541.md
+
+--------------------------------------------------------------------------------
+[229/236] 812024thm_20261118_090925.docx/812024thm_20261118_090925.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\13a711806fd3acb4.md
+✓ Uploaded: 812024thm_20261118_090925.docx/812024thm_20261118_090925.md
+
+--------------------------------------------------------------------------------
+[230/236] 812026thm_20261118_085538.docx/812026thm_20261118_085538.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\19a8c528f5d0ecf3.md
+✓ Uploaded: 812026thm_20261118_085538.docx/812026thm_20261118_085538.md
+
+--------------------------------------------------------------------------------
+[231/236] 822026thm_20261118_085535.docx/822026thm_20261118_085535.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\50268e02b53821e5.md
+✓ Uploaded: 822026thm_20261118_085535.docx/822026thm_20261118_085535.md
+
+--------------------------------------------------------------------------------
+[232/236] 832026thm_20261118_085532.docx/832026thm_20261118_085532.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\41f8ee31decf0a38.md
+✓ Uploaded: 832026thm_20261118_085532.docx/832026thm_20261118_085532.md
+
+--------------------------------------------------------------------------------
+[233/236] 842026thm_20261118_085527.docx/842026thm_20261118_085527.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\0edaf57b3de9bd30.md
+✓ Uploaded: 842026thm_20261118_085527.docx/842026thm_20261118_085527.md
+
+--------------------------------------------------------------------------------
+[234/236] 852026thm_20261118_085524.docx/852026thm_20261118_085524.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\2b7f97632ef173d9.md
+✓ Uploaded: 852026thm_20261118_085524.docx/852026thm_20261118_085524.md
+
+--------------------------------------------------------------------------------
+[235/236] 932024thm_20261118_090922.docx/932024thm_20261118_090922.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\3cb1f933f6330829.md
+✓ Uploaded: 932024thm_20261118_090922.docx/932024thm_20261118_090922.md
+
+--------------------------------------------------------------------------------
+[236/236] 962024thm_20261118_090920.docx/962024thm_20261118_090920.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\e213efcf3a27f3a5.md
+✓ Uploaded: 962024thm_20261118_090920.docx/962024thm_20261118_090920.md
+
+================================================================================
+AZURE BLOB PIPELINE SUMMARY
+================================================================================
+New       : 236
+Modified  : 0
+Format changed: 0
+Unchanged : 0
+Deleted   : 0
+Failed    : 0
+================================================================================
+
+================================================================================
+UAT COMPLETED
+================================================================================

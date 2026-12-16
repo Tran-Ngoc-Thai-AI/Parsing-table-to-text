@@ -1,0 +1,84 @@
+================================================================================
+UAT DOCUMENT PIPELINE
+================================================================================
+
+Input container  : test-input
+Output container : test-output
+Document format  : SILA
+azure_storage_prefix: (ALL)
+
+================================================================================
+AZURE BLOB DOCUMENT PIPELINE
+================================================================================
+INPUT DOCX  : 5
+OUTPUT MD : 0
+
+--------------------------------------------------------------------------------
+[1/5] 602026thm/602026thm_20261106_173936.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\949b14d4ce2b3736.md
+✓ Uploaded: 602026thm/602026thm_20261106_173936.md
+
+--------------------------------------------------------------------------------
+[2/5] 602026thm/652026thm_20261106_173921.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\9c9e07db3b5f95b3.md
+✓ Uploaded: 602026thm/652026thm_20261106_173921.md
+
+--------------------------------------------------------------------------------
+[3/5] 602026thm/662026thm_20261106_173843.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\86682905227147d0.md
+✓ Uploaded: 602026thm/662026thm_20261106_173843.md
+
+--------------------------------------------------------------------------------
+[4/5] 602026thm/672026thm_20261106_173831.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1f4d3f8b642c1e20.md
+✓ Uploaded: 602026thm/672026thm_20261106_173831.md
+
+--------------------------------------------------------------------------------
+[5/5] 602026thm/752026thm_20261106_173810.docx
+Status: NEW
+→ PROCESS
+Tables selected: 1
+Tables skipped: 0
+[TABLE 0] Detected type: SILA_CASE
+Table 0: processed successfully.
+Markdown saved: temp_processed\1c00cca2c4a09e8e.md
+✓ Uploaded: 602026thm/752026thm_20261106_173810.md
+
+================================================================================
+AZURE BLOB PIPELINE SUMMARY
+================================================================================
+New       : 5
+Modified  : 0
+Format changed: 0
+Unchanged : 0
+Deleted   : 0
+Failed    : 0
+================================================================================
+
+================================================================================
+UAT COMPLETED
+================================================================================

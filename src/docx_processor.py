@@ -447,7 +447,15 @@ class DocxProcessor:
     # 6. DETECT TABLE TYPE
     # ---------------------------------------------------------
 
-    def detect_table_type(self, html: str, markdown: str) -> str:
+    def detect_table_type(
+        self,
+        html: str,
+        markdown: str,
+        document_format: str = "VBLQ",
+    ) -> str:
+        if document_format == "SILA":
+            return self.detect_sila_table_type(html)
+
         normalized = self.normalize_text(html).upper()
 
         # 1. JOB_DESCRIPTION - ưu tiên cao nhất
@@ -516,6 +524,58 @@ class DocxProcessor:
         if numbered_rows >= 1:
             return "LIST"
 
+        return "UNKNOWN"
+
+    def detect_sila_table_type(self, html: str) -> str:
+        parser = TableHTMLParser()
+        parser.feed(html)
+
+        rows = parser.rows
+        if not rows:
+            return "UNKNOWN"
+
+        row_lengths = [len(row) for row in rows]
+        non_empty_cells = [
+            cell
+            for row in rows
+            for cell in row
+            if self.normalize_text(cell["text"])
+        ]
+        single_column_rows = sum(
+            1 for length in row_lengths
+            if length == 1
+        )
+        paired_rows = sum(
+            1 for length in row_lengths
+            if length == 2
+        )
+        has_full_width_row = any(
+            cell["colspan"] > 1
+            for row in rows
+            for cell in row
+        )
+        long_content_cells = sum(
+            1 for cell in non_empty_cells
+            if len(self.normalize_text(cell["text"])) >= 120
+        )
+
+        if (
+            len(rows) >= 3
+            and paired_rows >= 2
+            and has_full_width_row
+            and long_content_cells >= 1
+        ):
+            return "SILA_CASE"
+
+        print(
+            "SILA layout not recognized: "
+            f"rows={len(rows)}, "
+            f"row_lengths={row_lengths}, "
+            f"single_column_rows={single_column_rows}, "
+            f"paired_rows={paired_rows}, "
+            f"full_width={has_full_width_row}, "
+            f"long_content_cells={long_content_cells}"
+        )
         return "UNKNOWN"
 
     # ---------------------------------------------------------
@@ -887,6 +947,38 @@ class DocxProcessor:
 
         return semantic_text
 
+    def html_to_sila_case_text(self, html: str) -> str:
+        parser = TableHTMLParser()
+        parser.feed(html)
+
+        lines = []
+        for row in parser.rows:
+            cells = [
+                self.normalize_text(cell["text"])
+                for cell in row
+                if self.normalize_text(cell["text"])
+            ]
+            if not cells:
+                continue
+
+            if len(cells) == 1:
+                lines.append(cells[0])
+            elif len(cells) == 2:
+                label, value = cells
+                lines.append(
+                    f"- **{label}:** {value}"
+                    if value
+                    else f"- **{label}:**"
+                )
+            else:
+                lines.append(" | ".join(cells))
+
+        semantic_text = "\n".join(lines).strip()
+        if not semantic_text:
+            raise ValueError("SILA_CASE semantic text is empty.")
+
+        return semantic_text
+
     # ---------------------------------------------------------
     # 9. CONVERT TABLE BY TYPE
     # ---------------------------------------------------------
@@ -907,13 +999,20 @@ class DocxProcessor:
         elif table_type == "LIST":
             return self.html_to_list_text(html)
 
+        elif table_type == "SILA_CASE":
+            return self.html_to_sila_case_text(html)
+
         raise ValueError(f"Unsupported table type: {table_type}")
 
     # ---------------------------------------------------------
     # 10. RECONSTRUCT TABLES
     # ---------------------------------------------------------
 
-    def reconstruct_tables(self, tables_for_docling):
+    def reconstruct_tables(
+        self,
+        tables_for_docling,
+        document_format: str = "VBLQ",
+    ):
         reconstructed_tables = []
 
         for table_item in tables_for_docling:
@@ -936,7 +1035,8 @@ class DocxProcessor:
                 # -----------------------------------------
                 table_type = self.detect_table_type(
                     html=html,
-                    markdown=markdown
+                    markdown=markdown,
+                    document_format=document_format,
                 )
 
                 print(f"[TABLE {table_index}] Detected type: {table_type}")
@@ -1127,7 +1227,12 @@ class DocxProcessor:
     # 13. PROCESS
     # ---------------------------------------------------------
 
-    def process(self, input_path, output_path):
+    def process(
+        self,
+        input_path,
+        output_path,
+        document_format: str = "VBLQ",
+    ):
         input_path = Path(input_path)
         output_path = Path(output_path)
 
@@ -1169,7 +1274,8 @@ class DocxProcessor:
             # -----------------------------------------
 
             reconstructed_tables = self.reconstruct_tables(
-                tables_for_docling
+                tables_for_docling,
+                document_format=document_format,
             )
 
             # -----------------------------------------
