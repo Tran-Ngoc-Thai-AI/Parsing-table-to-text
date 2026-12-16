@@ -19,7 +19,7 @@ python -m py_compile src\pipeline.py
 
 ### 2. Chạy logic test
 ```bash
-python test_pipeline_fix.py
+python docs/test_pipeline_fix.py
 ```
 **Kết quả mong đợi**: Tất cả test cases PASS
 

@@ -31,7 +31,7 @@ if output_metadata is not None:
 python -m py_compile src\pipeline.py
 
 # 2. Test logic
-python test_pipeline_fix.py
+python docs/test_pipeline_fix.py
 
 # 3. Test thực tế với file mới
 # Upload file mới lên Azure Blob INPUT container

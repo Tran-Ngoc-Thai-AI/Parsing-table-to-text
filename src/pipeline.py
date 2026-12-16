@@ -119,8 +119,8 @@ class DocumentPipeline:
         input_files = input_client.list_docx_metadata(prefix=prefix)
         output_files = output_client.list_md_metadata(prefix=prefix)
 
-        input_map = {
-            item["name"]: item
+        expected_output_names = {
+            self._get_output_blob_name(item["name"])
             for item in input_files
         }
 
@@ -376,11 +376,10 @@ class DocumentPipeline:
 
         for output_blob_name in output_map:
 
-            expected_input_name = PurePosixPath(
+            if (
                 PurePosixPath(output_blob_name).name
-            ).with_suffix(".docx").name
-
-            if expected_input_name not in input_map:
+                not in expected_output_names
+            ):
 
                 print()
                 print("-" * 80)
