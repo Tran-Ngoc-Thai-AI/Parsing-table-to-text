@@ -61,7 +61,7 @@ document-pipeline/
 │   ├── pipeline.py             # Điều phối, change detection
 │   ├── docx_processor.py       # DOCX -> Markdown
 │   └── blob_storage.py         # Giao tiếp Azure Blob Storage
-├── tests/                      # Test, chạy: python -m unittest tests.test_sync_delete
+├── tests/                      # Test, chạy: python -m unittest tests.test_sync_delete tests.test_table_layout
 ├── requirements.txt
 ├── local.settings.json.sample  # Mẫu cấu hình
 ├── local.settings.json         # Cấu hình thật, không commit
@@ -152,23 +152,46 @@ DOCX
 
 Đoạn văn và bảng được ghi ra đúng thứ tự trong tài liệu. HTML giữ thông tin ô gộp bằng `colspan` và `rowspan`.
 
-## 7.1. Nhận diện bảng VBLQ
+## 7.1. Nhận diện bảng theo layout
 
-Kiểm tra theo thứ tự ưu tiên:
+Loại bảng được xác định từ cấu trúc HTML (dòng, cột, ô gộp), không dựa vào từ khóa nghiệp vụ:
 
-| Loại | Điều kiện | Nguồn chuyển đổi |
+| Loại | Dấu hiệu | Kết quả |
 |---|---|---|
-| `JOB_DESCRIPTION` | Có ít nhất 1 cụm như `MÔ TẢ CHỨC DANH`, `THẨM QUYỀN`, `NHIỆM VỤ TRỌNG TÂM` | HTML |
-| `BLOCK` | Có ít nhất 2 cụm như `TÊN CHỨC DANH`, `PHÂN LUỒNG`, `PHÂN LOẠI` | Markdown của Docling |
-| `LIST` | Có `GIÁ TRỊ CỐT LÕI`, hoặc có dòng dạng số thứ tự + nội dung | HTML |
+| `DATA` | Có tiêu đề cột rõ ràng, 1 hoặc nhiều tầng, và có dữ liệu bên dưới | Mỗi dòng một đoạn kèm tên cột |
+| `FORM` | Ít nhất 2 dòng và 30% số dòng là cặp nhãn - giá trị; nhãn bắt đầu bằng `-` hoặc kết thúc bằng `:` | `- **nhãn:** giá trị` |
+| `TEXT` | Không có dòng nào dưới tiêu đề (đầu biểu mẫu, công thức) hoặc danh sách đánh số không có tiêu đề | Text theo thứ tự dòng |
+| `UNKNOWN` | Còn lại: tiêu đề không rõ, biểu mẫu trống, số ô lệch giữa các dòng | Bảng Markdown của Docling |
 
-## 7.2. Nhận diện bảng SILA
+Ví dụ `DATA`:
 
-Bảng là `SILA_CASE` khi có đủ: ít nhất 3 dòng, ít nhất 2 dòng có 2 ô, có ô gộp ngang và có ít nhất 1 ô dài từ 120 ký tự.
+```text
+**Khối: Bán lẻ**
+- **Đơn vị:** Phòng Phát triển đối tác
+- **Chức năng:**
+  - Quản lý và phát triển đối tác
+  - Quản lý hoạt động phát sinh trong quá trình hợp tác
+```
 
-## 7.3. Bảng không nhận diện được
+Quy tắc chuyển bảng `DATA`:
 
-Bảng `UNKNOWN` làm **cả file thất bại**. HTML và Markdown của bảng được ghi vào log để bổ sung quy tắc nhận diện.
+- Tiêu đề nhiều tầng được nối bằng ` / `, ví dụ `Số dư / Nợ`. Dòng đánh số cột `(1) | (2)` cũng được nối vào tên cột.
+- Ô gộp dọc và ô trống ở các cột đầu lấy giá trị của dòng phía trên.
+- Dòng gộp hết chiều ngang thành tiêu đề nhóm cho các dòng bên dưới.
+- Ô có nhiều đoạn thành danh sách con.
+- Nếu có cột không chứa dữ liệu, thêm dòng `**Các cột:**` để không mất tên cột.
+
+Tiêu đề chỉ có một dòng được coi là rõ ràng khi các tên cột không trùng nhau, không dài quá 60 ký tự, không chứa dấu `:`, không bắt đầu bằng `-` và không chỉ gồm số. Một ô tiêu đề trống được hiểu là dùng chung tên với cột bên trái.
+
+## 7.2. Định dạng SILA
+
+Bảng là `SILA_CASE` khi có đủ: ít nhất 3 dòng, ít nhất 2 dòng có 2 ô, có ô gộp ngang và có ít nhất 1 ô dài từ 120 ký tự. Các bảng khác được nhận diện theo mục 7.1.
+
+## 7.3. Kiểm tra bảng `UNKNOWN`
+
+Bảng `UNKNOWN` không làm file thất bại. Log ghi `WARNING: unclear table layout` ngay sau dòng `[TABLE n]` của bảng đó.
+
+Khi thay đổi quy tắc nhận diện, file đã có output sẽ không tự parse lại. Cần xóa `.md` tương ứng trước khi chạy.
 
 ---
 
@@ -198,7 +221,6 @@ Lưu ý khi đọc summary:
 
 # 10. HẠN CHẾ ĐÃ BIẾT
 
-1. **Prefix áp dụng cho cả OUTPUT.** Output nằm ở thư mục gốc, nên khi dùng prefix dạng thư mục, pipeline không thấy `.md` cũ: mọi file thành `NEW` và output thừa không được dọn.
+1. **Prefix áp dụng cho cả OUTPUT.** Output nằm ở thư mục gốc, nên khi dùng prefix dạng thư mục, pipeline không thấy `.md` cũ: mọi file thành `NEW` và output thừa không được dọn. Prefix không phải thư mục còn có thể gây **xóa nhầm**: với prefix `4`, pipeline thấy `4001.md` nhưng không thấy `Knowledge/4001.docx`, nên xóa `4001.md`. Nên để trống prefix.
 2. **Trùng tên file.** `A/x.docx` và `B/x.docx` cùng ghi vào `x.md`, file sau ghi đè file trước.
-3. **Bảng `UNKNOWN` làm hỏng cả file** (mục 7.3).
-4. **Lỗi cập nhật metadata có thể dừng cả lần chạy.** Với `UNCHANGED` và `METADATA_ONLY`, bước này nằm ngoài phần bắt lỗi theo từng file.
+3. **Lỗi cập nhật metadata có thể dừng cả lần chạy.** Với `UNCHANGED` và `METADATA_ONLY`, bước này nằm ngoài phần bắt lỗi theo từng file.

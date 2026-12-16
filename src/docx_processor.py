@@ -93,16 +93,13 @@ class DocxProcessor:
         -> convert each extracted table to HTML
         -> Docling: HTML -> Markdown
         -> Detect table type
-            -> BLOCK: Markdown -> Semantic Text
-            -> JOB_DESCRIPTION: Original HTML -> Semantic Text
-            -> UNKNOWN: Raise error and print HTML/Markdown
+            -> DATA: HTML -> one text block per row, with column names
+            -> FORM: HTML -> label/value lines
+            -> TEXT: HTML -> plain lines
+            -> UNKNOWN: keep the Docling Markdown table
         -> replace original tables with Semantic Text
         -> save DOCX
     """
-
-    BLOCK = "BLOCK"
-    JOB_DESCRIPTION = "JOB_DESCRIPTION"
-    UNKNOWN = "UNKNOWN"
 
     JOB_SECTIONS = [
         "MÔ TẢ CHỨC DANH",
@@ -224,6 +221,13 @@ class DocxProcessor:
                     and tc_pr.gridSpan is not None
                 ):
                     colspan = int(tc_pr.gridSpan.val)
+
+                # Word may indent a row by skipping grid columns
+                if tc is row._tr.tc_lst[0]:
+                    colspan += row.grid_cols_before
+
+                if tc is row._tr.tc_lst[-1]:
+                    colspan += row.grid_cols_after
 
                 # ---------------------------------------------
                 # Vertical merge: vMerge
@@ -395,55 +399,6 @@ class DocxProcessor:
         return markdown.strip()
 
     # ---------------------------------------------------------
-    # 5. EXTRACT MARKDOWN TABLE
-    # ---------------------------------------------------------
-
-    def extract_markdown_table(self, markdown):
-        """
-        Extract Markdown table rows.
-
-        Ignore separator rows.
-        """
-
-        table_lines = []
-
-        for line in markdown.splitlines():
-            line = line.strip()
-
-            if "|" not in line:
-                continue
-
-            if line.startswith("|"):
-                line = line[1:]
-
-            if line.endswith("|"):
-                line = line[:-1]
-
-            cells = [
-                cell.strip()
-                for cell in line.split("|")
-            ]
-
-            if len(cells) >= 2:
-                table_lines.append(cells)
-
-        rows = []
-
-        for cells in table_lines:
-            is_separator = all(
-                re.fullmatch(
-                    r":?-{3,}:?",
-                    cell.replace(" ", "")
-                )
-                for cell in cells
-            )
-
-            if not is_separator:
-                rows.append(cells)
-
-        return rows
-
-    # ---------------------------------------------------------
     # 6. DETECT TABLE TYPE
     # ---------------------------------------------------------
 
@@ -454,75 +409,71 @@ class DocxProcessor:
         document_format: str = "VBLQ",
     ) -> str:
         if document_format == "SILA":
-            return self.detect_sila_table_type(html)
+            table_type = self.detect_sila_table_type(html)
 
-        normalized = self.normalize_text(html).upper()
+            if table_type != "UNKNOWN":
+                return table_type
 
-        # 1. JOB_DESCRIPTION - ưu tiên cao nhất
-        job_sections = [
-            "MÔ TẢ CHỨC DANH",
-            "VAI TRÒ & MỤC TIÊU",
-            "THẨM QUYỀN",
-            "NHIỆM VỤ TRỌNG TÂM",
-            "NHIỆM VỤ KHÁC",
-            "YÊU CẦU TRÌNH ĐỘ & NĂNG LỰC",
-            "YÊU CẦU TRÌNH ĐỘ",
-            "YÊU CẦU NĂNG LỰC",
-        ]
+        return self.detect_layout_type(html)
 
-        job_count = sum(
-            1 for section in job_sections
-            if section in normalized
-        )
+    def detect_layout_type(self, html: str) -> str:
+        """Detect the table type from its HTML layout, not its wording."""
 
-        if job_count >= 1:
-            return "JOB_DESCRIPTION"
-
-        # 2. BLOCK
-        block_headers = [
-            "TÊN CHỨC DANH",
-            "TÊN CHỨC DANH TIẾNG ANH",
-            "TÊN CHỨC DANH TRỰC THUỘC",
-            "PHÂN LUỒNG",
-            "PHÂN LOẠI",
-        ]
-
-        block_count = sum(
-            1 for header in block_headers
-            if header in normalized
-        )
-
-        if block_count >= 2:
-            return "BLOCK"
-
-        # 3. LIST - tiêu đề đặc trưng
-        if "GIÁ TRỊ CỐT LÕI" in normalized:
-            return "LIST"
-
-        # 4. LIST - cấu trúc số thứ tự + nội dung
         parser = TableHTMLParser()
         parser.feed(html)
 
-        numbered_rows = 0
+        parts = self.split_table_grid(parser.rows)
+        is_data = False
 
-        for row in parser.rows:
-            cells = [
+        if parts is not None:
+            titles, header, body = parts
+            is_data = (
+                self.get_column_labels(header, has_title=bool(titles))
+                is not None
+                and any(cell["text"] for row in body for cell in row)
+            )
+
+            if is_data and not titles:
+                return "DATA"
+
+        rows = [
+            [
                 self.normalize_text(cell["text"])
                 for cell in row
-                if self.normalize_text(cell["text"])
+                if cell["text"]
             ]
+            for row in parser.rows
+        ]
+        rows = [row for row in rows if row]
 
-            if len(cells) < 2 or len(cells) % 2 != 0:
-                continue
+        def count_pairs(is_label):
+            return sum(
+                len(row) % 2 == 0 and all(map(is_label, row[::2]))
+                for row in rows
+            )
 
-            if all(
-                re.match(r"^\d+\.?$", cells[i])
-                for i in range(0, len(cells), 2)
-            ):
-                numbered_rows += 1
+        label_rows = count_pairs(
+            lambda text: text.startswith("-") or text.endswith((":", "："))
+        )
 
-        if numbered_rows >= 1:
-            return "LIST"
+        if label_rows >= 2 and label_rows >= len(rows) * 0.3:
+            return "FORM"
+
+        if is_data:
+            return "DATA"
+
+        def is_number(text):
+            return re.match(r"^\d+\.?$", text)
+
+        is_numbered_list = (
+            rows
+            and is_number(rows[0][0])
+            and count_pairs(is_number) >= len(rows) / 2
+        )
+
+        # No rows below the header: form heading, formula, signature
+        if is_numbered_list or (parts is not None and not body):
+            return "TEXT"
 
         return "UNKNOWN"
 
@@ -579,177 +530,7 @@ class DocxProcessor:
         return "UNKNOWN"
 
     # ---------------------------------------------------------
-    # 7. BLOCK: MARKDOWN -> SEMANTIC TEXT
-    # ---------------------------------------------------------
-
-    
-    def markdown_to_semantic_text(self, markdown):
-        """
-        Convert Markdown table into structured Semantic Text.
-
-        Reconstruct continuation rows when entity column is empty.
-        """
-
-        rows = self.extract_markdown_table(markdown)
-
-        if len(rows) < 2:
-            raise ValueError(
-                "BLOCK table does not contain enough Markdown rows."
-            )
-
-        headers = [
-            self.normalize_text(header)
-            for header in rows[0]
-        ]
-
-        # ---------------------------------------------
-        # 1. Normalize duplicated merged headers
-        # ---------------------------------------------
-
-        merged_header = "Bộ máy Tên chức danh trực thuộc"
-
-        merged_indexes = [
-            index
-            for index, header in enumerate(headers)
-            if header.lower() == merged_header.lower()
-        ]
-
-        if len(merged_indexes) >= 2:
-            headers[merged_indexes[0]] = "Bộ máy"
-            headers[merged_indexes[-1]] = (
-                "Tên chức danh trực thuộc"
-            )
-
-        # ---------------------------------------------
-        # 2. Find entity column
-        # ---------------------------------------------
-
-        entity_candidates = [
-            index
-            for index, header in enumerate(headers)
-            if (
-                "tên chức danh trực thuộc" in header.lower()
-                or header.lower() == "tên chức danh"
-            )
-        ]
-
-        if not entity_candidates:
-            entity_candidates = [
-                index
-                for index, header in enumerate(headers)
-                if header.lower() in [
-                    "tên",
-                    "chức danh",
-                    "tên đơn vị",
-                    "tên phòng ban",
-                ]
-            ]
-
-        if not entity_candidates:
-            raise ValueError(
-                "Cannot identify entity column. "
-                f"Headers: {headers}"
-            )
-
-        entity_column = entity_candidates[-1]
-
-        # ---------------------------------------------
-        # 3. Normalize rows
-        # ---------------------------------------------
-
-        normalized_rows = []
-
-        for row in rows[1:]:
-
-            row = row[:len(headers)]
-            row += [""] * (len(headers) - len(row))
-
-            row = [
-                self.normalize_text(value)
-                for value in row
-            ]
-
-            normalized_rows.append(row)
-
-        # ---------------------------------------------
-        # 4. Reconstruct continuation rows
-        # ---------------------------------------------
-
-        reconstructed_rows = []
-
-        for row in normalized_rows:
-
-            entity_name = row[entity_column]
-
-            if entity_name:
-                # Start a new record
-                reconstructed_rows.append(row)
-                continue
-
-            if not reconstructed_rows:
-                # Ignore continuation rows without a preceding record
-                continue
-
-            # Append non-empty cells to the previous record
-            previous_row = reconstructed_rows[-1]
-
-            for index, value in enumerate(row):
-
-                if not value:
-                    continue
-
-                if previous_row[index]:
-                    previous_row[index] = (
-                        previous_row[index].rstrip()
-                        + " "
-                        + value.lstrip()
-                    )
-                else:
-                    previous_row[index] = value
-
-        # ---------------------------------------------
-        # 5. Generate Semantic Text blocks
-        # ---------------------------------------------
-
-        blocks = []
-
-        for row in reconstructed_rows:
-
-            entity_name = row[entity_column]
-
-            if not entity_name:
-                continue
-
-            block_lines = [
-                f"**Block {len(blocks) + 1} — {entity_name}**"
-            ]
-
-            for index, value in enumerate(row):
-
-                if not value:
-                    continue
-
-                header = (
-                    headers[index]
-                    or f"Column {index + 1}"
-                )
-
-                block_lines.append(
-                    f"- **{header}:** {value}"
-                )
-
-            blocks.append("\n".join(block_lines))
-
-        if not blocks:
-            raise ValueError(
-                "BLOCK table did not produce any Semantic Text blocks."
-            )
-
-        return "\n\n---\n\n".join(blocks)
-
-
-    # ---------------------------------------------------------
-    # 8. JOB DESCRIPTION: HTML -> SEMANTIC TEXT
+    # 8. HTML -> SEMANTIC TEXT
     # ---------------------------------------------------------
 
     def html_to_list_text(self, html: str) -> str:
@@ -979,6 +760,309 @@ class DocxProcessor:
 
         return semantic_text
 
+    def html_to_data_text(self, html: str) -> str:
+        """Convert a table with column names, one block per row."""
+
+        parser = TableHTMLParser()
+        parser.feed(html)
+
+        titles, header, body = self.split_table_grid(parser.rows)
+        labels = self.get_column_labels(header, has_title=bool(titles))
+        blocks = []
+
+        for row in titles:
+            title = " | ".join(self.get_row_texts(row))
+
+            if title:
+                blocks.append(f"**{title}**")
+
+        # Blank form columns would otherwise lose their names
+        if not all(
+            any(
+                row[index]["text"]
+                for row in body
+                if any(cell is not row[0] for cell in row)
+            )
+            for index in range(len(labels))
+        ):
+            blocks.append(f"**Các cột:** {'; '.join(dict.fromkeys(labels))}")
+
+        previous = [""] * len(labels)
+
+        for row in body:
+            # Full-width row: title of the rows below it
+            if all(cell is row[0] for cell in row):
+                title = self.normalize_text(row[0]["text"])
+
+                if title:
+                    blocks.append(f"**{title}**")
+                    previous = [""] * len(labels)
+
+                continue
+
+            values = [cell["text"] for cell in row]
+
+            if not any(values):
+                continue
+
+            # Blank leading cells belong to the group above
+            for index, value in enumerate(values[:-1]):
+                if value:
+                    break
+
+                values[index] = previous[index]
+
+            previous = values
+            lines = []
+
+            for index, value in enumerate(values):
+                # A cell merged across columns is written once, with all names
+                if index and row[index] is row[index - 1]:
+                    continue
+
+                label = "; ".join(dict.fromkeys(
+                    name
+                    for name, cell in zip(labels, row)
+                    if cell is row[index]
+                ))
+                items = [
+                    self.normalize_text(item)
+                    for item in value.split("\n")
+                    if item.strip()
+                ]
+
+                if not items:
+                    continue
+
+                if index == 0:
+                    lines.append(f"**{label}: {' '.join(items)}**")
+                elif len(items) == 1:
+                    lines.append(f"- **{label}:** {items[0]}")
+                else:
+                    lines.append(f"- **{label}:**")
+                    lines.extend(f"  - {item}" for item in items)
+
+            blocks.append("\n".join(lines))
+
+        return "\n\n".join(blocks)
+
+    @staticmethod
+    def compact_markdown_table(markdown: str) -> str:
+        """Remove the padding Docling adds to align columns."""
+
+        return "\n".join(
+            re.sub(r"-{3,}", "---", line)
+            if re.fullmatch(r"[|\s:-]+", line)
+            else re.sub(r" {2,}", " ", line)
+            for line in markdown.splitlines()
+        )
+
+    def get_row_texts(self, row):
+        """Non-empty texts of a grid row, merged cells counted once."""
+
+        return [
+            self.normalize_text(cell["text"])
+            for index, cell in enumerate(row)
+            if cell["text"] and not (index and cell is row[index - 1])
+        ]
+
+    def split_table_grid(self, rows):
+        """
+        Split a table into title rows, header rows and body rows.
+
+        Return None when the cells do not form a regular grid.
+        """
+
+        grid = self.expand_table_grid(rows)
+
+        if grid is None:
+            return None
+
+        def is_title(row):
+            texts = self.get_row_texts(row)
+
+            return (
+                not texts
+                or all(cell is row[0] for cell in row)
+                or (len(texts) <= 2 and any(":" in text for text in texts))
+            )
+
+        start = 0
+
+        while start < len(grid) and is_title(grid[start]):
+            start += 1
+
+        if start == len(grid):
+            return grid, [], []
+
+        end = start + 1
+
+        if end < len(grid) and self.is_second_header_row(
+            grid[start], grid[end]
+        ):
+            end += 1
+
+        # A cell merged downwards keeps the next row in the header
+        while end < len(grid) and any(
+            cell is above
+            for cell, above in zip(grid[end], grid[end - 1])
+        ):
+            end += 1
+
+        # Column numbers below the header: (1) | (2) | (3)
+        if end < len(grid):
+            texts = self.get_row_texts(grid[end])
+
+            if len(texts) >= 2 and all(
+                re.match(r"\(\d+\)", text) for text in texts
+            ):
+                end += 1
+
+        return grid[:start], grid[start:end], grid[end:]
+
+    def is_second_header_row(self, top, below) -> bool:
+        """Detect sub-columns when other columns are blank, not merged."""
+
+        spanned = [
+            any(
+                0 <= other < len(top) and top[other] is cell
+                for other in (index - 1, index + 1)
+            )
+            for index, cell in enumerate(top)
+        ]
+        is_split = any(
+            top[index] is top[index - 1]
+            and below[index] is not below[index - 1]
+            for index in range(1, len(top))
+        )
+
+        return is_split and all(
+            self.is_label(self.normalize_text(cell["text"]))
+            if is_spanned
+            else not cell["text"]
+            for cell, is_spanned in zip(below, spanned)
+        )
+
+    @staticmethod
+    def is_label(text: str) -> bool:
+        return (
+            0 < len(text) <= 60
+            and ":" not in text
+            and not text.startswith("-")
+            and not re.fullmatch(r"[\d.,/%\s-]+", text)
+        )
+
+    def get_column_labels(self, header, has_title: bool = False):
+        """
+        Build one label per column, joining header levels with " / ".
+
+        Return None when the header is unclear, because guessed labels
+        would give values a wrong meaning.
+        """
+
+        if not header:
+            return None
+
+        # Merged cells or column numbers prove that this is a header.
+        # A single plain row has to look like one.
+        is_single_row = len(header) == 1
+        width = len(header[0])
+
+        if width < 2 or (is_single_row and has_title and width < 3):
+            return None
+
+        labels = []
+        sources = {}
+
+        for index in range(width):
+            cells = [row[index] for row in header]
+            texts = []
+
+            for cell in cells:
+                text = self.normalize_text(cell["text"])
+
+                if text and text not in texts:
+                    texts.append(text)
+
+            label = " / ".join(texts)
+
+            if not label:
+                # One blank cell continues the column name on its left
+                if not is_single_row or not index or not header[0][index - 1]["text"]:
+                    return None
+
+                labels.append(labels[-1])
+                continue
+
+            if is_single_row and not self.is_label(label):
+                return None
+
+            source = [id(cell) for cell in cells]
+
+            # Same name in different columns cannot tell them apart
+            if sources.setdefault(label.lower(), source) != source:
+                return None
+
+            labels.append(label)
+
+        return labels if len(sources) >= 2 else None
+
+    @staticmethod
+    def expand_table_grid(rows):
+        """
+        Repeat merged cells in every position they cover.
+
+        Return None when a row does not fit the width of the first row.
+        """
+
+        if not rows:
+            return None
+
+        width = sum(cell["colspan"] for cell in rows[0])
+        grid = []
+        merged = {}
+
+        for row in rows:
+            cells = iter(row)
+            grid_row = []
+
+            while len(grid_row) < width:
+                column = len(grid_row)
+
+                if column in merged:
+                    cell, remaining = merged.pop(column)
+                    colspan = 1
+                else:
+                    cell = next(cells, None)
+
+                    if cell is None:
+                        return None
+
+                    remaining = cell["rowspan"]
+                    colspan = cell["colspan"]
+
+                for index in range(column, column + colspan):
+                    if remaining > 1:
+                        merged[index] = (cell, remaining - 1)
+
+                    grid_row.append(cell)
+
+            if len(grid_row) != width or next(cells, None) is not None:
+                return None
+
+            grid.append(grid_row)
+
+            # The parser drops rows that only continue merged cells
+            if len(merged) == width:
+                dropped = min(remaining for _, remaining in merged.values())
+                merged = {
+                    index: (cell, remaining - dropped)
+                    for index, (cell, remaining) in merged.items()
+                    if remaining > dropped
+                }
+
+        return grid
+
     # ---------------------------------------------------------
     # 9. CONVERT TABLE BY TYPE
     # ---------------------------------------------------------
@@ -990,17 +1074,21 @@ class DocxProcessor:
         markdown: str
     ) -> str:
 
-        if table_type == "JOB_DESCRIPTION":
+        if table_type == "DATA":
+            return self.html_to_data_text(html)
+
+        elif table_type == "FORM":
             return self.html_to_job_description_text(html)
 
-        elif table_type == "BLOCK":
-            return self.markdown_to_semantic_text(markdown)
-
-        elif table_type == "LIST":
+        elif table_type == "TEXT":
             return self.html_to_list_text(html)
 
         elif table_type == "SILA_CASE":
             return self.html_to_sila_case_text(html)
+
+        elif table_type == "UNKNOWN":
+            print("WARNING: unclear table layout, kept as Markdown table")
+            return self.compact_markdown_table(markdown)
 
         raise ValueError(f"Unsupported table type: {table_type}")
 
