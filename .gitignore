@@ -6,3 +6,5 @@ uat-work/
 */__pycache__/
 test.ipynb
 note.txt
+logs/
+temp/
