@@ -60,8 +60,9 @@ document-pipeline/
 ├── src/
 │   ├── pipeline.py             # Điều phối, change detection
 │   ├── docx_processor.py       # DOCX -> Markdown
+│   ├── word_layout.py          # Dựng lại bố cục bảng từ vị trí trong Word
 │   └── blob_storage.py         # Giao tiếp Azure Blob Storage
-├── tests/                      # Test, chạy: python -m unittest tests.test_sync_delete tests.test_table_layout
+├── tests/                      # Test, chạy: python -m unittest tests.test_sync_delete tests.test_table_layout tests.test_equation tests.test_word_layout
 ├── requirements.txt
 ├── local.settings.json.sample  # Mẫu cấu hình
 ├── local.settings.json         # Cấu hình thật, không commit
@@ -158,10 +159,10 @@ Loại bảng được xác định từ cấu trúc HTML (dòng, cột, ô gộ
 
 | Loại | Dấu hiệu | Kết quả |
 |---|---|---|
-| `DATA` | Có tiêu đề cột rõ ràng, 1 hoặc nhiều tầng, và có dữ liệu bên dưới | Mỗi dòng một đoạn kèm tên cột |
-| `FORM` | Ít nhất 2 dòng và 30% số dòng là cặp nhãn - giá trị; nhãn bắt đầu bằng `-` hoặc kết thúc bằng `:` | `- **nhãn:** giá trị` |
-| `TEXT` | Không có dòng nào dưới tiêu đề (đầu biểu mẫu, công thức) hoặc danh sách đánh số không có tiêu đề | Text theo thứ tự dòng |
-| `UNKNOWN` | Còn lại: tiêu đề không rõ, biểu mẫu trống, số ô lệch giữa các dòng | Bảng Markdown của Docling |
+| `DATA` | Có tiêu đề cột rõ ràng, 1 hoặc nhiều tầng, và có dữ liệu bên dưới (biểu mẫu trống có ô gộp chỉ ghi tên cột) | Mỗi dòng một đoạn kèm tên cột |
+| `FORM` | Ít nhất 2 dòng và 30% số dòng là cặp nhãn - giá trị (nhãn bắt đầu bằng `-` hoặc có ` :`) hoặc mục đánh số; hoặc bảng có ô gộp mà tiêu đề không rõ | Từng dòng: `- **nhãn:** giá trị`, `1. nội dung`, còn lại là `a \| b`; ô gộp chỉ ghi một lần |
+| `TEXT` | Không có dòng nào dưới tiêu đề (đầu biểu mẫu, công thức) | Text theo thứ tự dòng |
+| `UNKNOWN` | Còn lại: tiêu đề không rõ và không có ô gộp | Bảng Markdown của Docling |
 
 Ví dụ `DATA`:
 
@@ -178,10 +179,25 @@ Quy tắc chuyển bảng `DATA`:
 - Tiêu đề nhiều tầng được nối bằng ` / `, ví dụ `Số dư / Nợ`. Dòng đánh số cột `(1) | (2)` cũng được nối vào tên cột.
 - Ô gộp dọc và ô trống ở các cột đầu lấy giá trị của dòng phía trên.
 - Dòng gộp hết chiều ngang thành tiêu đề nhóm cho các dòng bên dưới.
-- Ô có nhiều đoạn thành danh sách con.
+- Ô có nhiều đoạn thành danh sách con. Đoạn viết tiếp câu phía trên (bắt đầu bằng chữ thường, hoặc phía trên kết thúc bằng `/`) được nối lại.
+- Dòng không có đường kẻ phía trên, ô đầu trống và chỉ chứa phần nối tiếp được ghép vào dòng trên. Quy tắc này chỉ áp dụng khi bảng có kẻ đường giữa các dòng khác.
+- Bảng nằm trong một ô được giữ đúng vị trí, mỗi dòng của bảng con thành một ý: `Mức: Cao; Điểm: 3`.
+- Công thức dạng phân số vẽ bằng bảng 2 dòng có đường kẻ ở giữa được viết thành phép chia: `KOR = (A + B) / (2) x 15%`.
+- Công thức Equation của Word (trong bảng và ngoài bảng) được viết thành text một dòng: `VIF_k=1 / (1-R_k^2)`, với `_` là chỉ số dưới, `^` là số mũ hoặc chỉ số trên.
 - Nếu có cột không chứa dữ liệu, thêm dòng `**Các cột:**` để không mất tên cột.
 
 Tiêu đề chỉ có một dòng được coi là rõ ràng khi các tên cột không trùng nhau, không dài quá 60 ký tự, không chứa dấu `:`, không bắt đầu bằng `-` và không chỉ gồm số. Một ô tiêu đề trống được hiểu là dùng chung tên với cột bên trái.
+
+Bảng chuyển từ PDF sang Word thường sai cấu trúc ô dù nhìn vẫn đúng. `src/word_layout.py` dựng lại bố cục từ vị trí in (thụt lề, tab, khoảng cách, đường kẻ) trước khi tạo HTML:
+
+- Hai cột gõ bằng tab trong một ô được tách ra: `- nhiệm vụ | TÊN CỘT PHẢI: sản phẩm`. Điểm xuống dòng được tính theo độ rộng chữ Times New Roman.
+- Nhãn xếp chồng trong ô gộp được ghép với giá trị in cùng độ cao.
+- Ô bị cắt thành nhiều dòng được nối lại khi giữa các phần không có đường kẻ và các ô khác cho thấy vẫn là cùng một dòng.
+- Bảng nối trang không có dòng tiêu đề lấy tên cột phải từ các bảng cùng layout trong file, nếu cả file chỉ dùng một tên.
+- Ô sản phẩm gộp cho nhiều nhiệm vụ được ghi lại ở từng nhiệm vụ.
+- Cột có hai tên gõ bằng tab trong một ô tiêu đề được tách thành hai cột theo vị trí chữ.
+- Số thứ tự tự động của Word trong bảng (`1.`, `a)`, `i.`) được ghi vào text. Dấu `-` chỉ thêm ở dòng có một ô.
+- Ô tích dạng hình được ghi thành `☑` hoặc `☐`.
 
 ## 7.2. Định dạng SILA
 

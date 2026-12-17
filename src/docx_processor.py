@@ -5,10 +5,28 @@ from html.parser import HTMLParser
 import re
 
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from docx.table import Table
 from docling.datamodel.base_models import InputFormat
 from docling.document_converter import DocumentConverter
+
+from src.word_layout import (
+    add_list_numbers,
+    find_column_title,
+    find_right_column,
+    get_cell_width,
+    get_stacked_fields,
+    get_two_column_lines,
+    join_cut_cells,
+    join_wrapped_label,
+    lower_shifted_cells,
+    mark_check_boxes,
+    split_tabbed_columns,
+)
+
+MC_NAMESPACE = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 
 
 # =============================================================
@@ -101,12 +119,8 @@ class DocxProcessor:
         -> save DOCX
     """
 
-    JOB_SECTIONS = [
-        "MÔ TẢ CHỨC DANH",
-        "VAI TRÒ & MỤC TIÊU",
-        "THẨM QUYỀN",
-        "NHIỆM VỤ TRỌNG TÂM",
-    ]
+    # Name of the right column of the two-column cells in the document
+    column_title = ""
 
     def __init__(self, settings_path=Path("local.settings.json")):
         # Keep settings_path for backward compatibility.
@@ -146,7 +160,166 @@ class DocxProcessor:
                 "Input file must be a DOCX file."
             )
 
-        return Document(input_path)
+        doc = Document(input_path)
+
+        # Word repeats each text box in a copy for its old versions
+        for copy in list(doc.element.body.iter(f"{{{MC_NAMESPACE}}}Fallback")):
+            copy.getparent().remove(copy)
+
+        self.replace_equations(doc)
+        mark_check_boxes(doc)
+        add_list_numbers(doc)
+        self.column_title = find_column_title(doc)
+
+        return doc
+
+    def replace_equations(self, doc):
+        """
+        Turn Word equations into plain runs.
+
+        python-docx skips equations, so their text would be lost.
+        """
+
+        for equation in list(doc.element.body.iter(qn("m:oMath"))):
+            parent = equation.getparent()
+            run = OxmlElement("w:r")
+            run.text = self.equation_to_text(equation)
+
+            if parent.tag == qn("m:oMathPara"):
+                # A displayed equation stands apart from the text around it
+                run.text = f" {run.text} "
+                parent.addprevious(run)
+            else:
+                following = equation.getnext()
+
+                # The space can be inside the equation: "R^2 là"
+                if following is not None and re.match(
+                    r"\w", "".join(following.itertext())
+                ):
+                    run.text += " "
+
+                equation.addprevious(run)
+
+            parent.remove(equation)
+
+    def equation_to_text(self, element) -> str:
+        """
+        Write an equation on one line, e.g. (a + b) / x_i^2.
+
+        shortcut: matrices and other rare structures keep only their text,
+        add a case below when a document uses them.
+        """
+
+        def read(name):
+            child = element.find(qn(f"m:{name}"))
+            return "" if child is None else self.equation_to_text(child)
+
+        def get_property(name, default):
+            found = element.find(
+                f"{element.tag}Pr/{qn(f'm:{name}')}"
+            )
+            return default if found is None else found.get(qn("m:val"), "")
+
+        def group(text):
+            depth = 0
+            outer = ""
+
+            # Operators inside brackets or scripts do not need new brackets
+            for char in text:
+                if char in ")]}":
+                    depth -= 1
+                elif char in "([{":
+                    outer += "" if depth or char == "{" else "("
+                    depth += 1
+                elif not depth:
+                    outer += char
+
+            # The other bracket can be in the next part of the equation
+            if depth or outer == "(":
+                return text
+
+            outer = outer.replace("^*", "")
+
+            return f"({text})" if re.search(r"[\s(+*/=×<>-]", outer) else text
+
+        def script(mark, text):
+            if not text:
+                return ""
+
+            return mark + (text if re.fullmatch(r"[^\W_]+|\*", text) else f"{{{text}}}")
+
+        kind = element.tag.split("}")[1]
+
+        if kind == "r":
+            return "".join(
+                node.text or "" for node in element.iter(qn("m:t"))
+            )
+
+        if kind.endswith("Pr"):
+            return ""
+
+        if kind == "f":
+            text = f"{group(read('num'))} / {group(read('den'))}"
+        elif kind in ("sSub", "sSup", "sSubSup"):
+            text = (
+                group(read("e"))
+                + script("_", read("sub"))
+                + script("^", read("sup"))
+            )
+        elif kind == "nary":
+            text = (
+                get_property("chr", "∫")
+                + script("_", read("sub"))
+                + script("^", read("sup"))
+                + f" {group(read('e'))}"
+            )
+        elif kind in ("limLow", "limUpp"):
+            text = read("e") + script(
+                "_" if kind == "limLow" else "^", read("lim")
+            )
+        elif kind == "func":
+            text = f"{read('fName')} {read('e')}"
+        elif kind == "rad":
+            degree = read("deg")
+            text = f"{degree and f'[{degree}]'}√({read('e')})"
+        elif kind == "acc":
+            text = read("e") + get_property("chr", "\u0302")
+        elif kind == "d":
+            text = (
+                get_property("begChr", "(")
+                + get_property("sepChr", "|").join(
+                    map(self.equation_to_text, element.findall(qn("m:e")))
+                )
+                + get_property("endChr", ")")
+            )
+        else:
+            text = ""
+            previous = None
+
+            for child in element:
+                part = self.equation_to_text(child)
+                name = child.tag.split("}")[1]
+
+                if not part:
+                    continue
+
+                # Keep neighbours apart: (1 / p)(x), a_i x_i
+                if name == "f" and re.search(r"[\w)\]}]$", text):
+                    part = f"({part})"
+                elif previous == "f" and re.match(r"[\w(\[{]", part):
+                    text = f"{text[:start]}({text[start:]})"
+                elif kind == "eqArr" or (
+                    previous in ("sSub", "sSup", "sSubSup")
+                    and re.match(r"\w", part)
+                ):
+                    text += " "
+
+                start = len(text)
+                text += part
+                previous = name
+
+        return self.normalize_text(text)
+
 
     # ---------------------------------------------------------
     # 2. DETECT TABLES
@@ -159,7 +332,7 @@ class DocxProcessor:
         for table_index, table in enumerate(doc.tables):
             rows = [
                 [
-                    cell.text.strip()
+                    cell.text.strip() or cell.tables
                     for cell in row.cells
                 ]
                 for row in table.rows
@@ -182,6 +355,260 @@ class DocxProcessor:
     # 3. EXTRACT TABLE -> HTML
     # ---------------------------------------------------------
 
+    def get_cell_lines(self, tc, table):
+        """Read paragraphs and nested tables of a cell in their order."""
+
+        right_column = 0 if tc.tbl_lst else find_right_column(tc)
+
+        if right_column:
+            return get_two_column_lines(tc, right_column, self.column_title)
+
+        lines = []
+
+        for block in tc.iterchildren(qn("w:p"), qn("w:tbl")):
+            if block.tag == qn("w:tbl"):
+                lines.extend(self.nested_table_to_lines(Table(block, table)))
+            elif block.text.strip():
+                lines.append(
+                    join_wrapped_label(block, get_cell_width(tc))
+                    or block.text.strip()
+                )
+
+        return lines
+
+    def nested_table_to_lines(self, table):
+        """Write a nested table as one line per row, with column names."""
+
+        html = self.table_to_html(table)
+
+        if self.detect_layout_type(html) != "DATA":
+            return [
+                line.lstrip("# ")
+                for line in self.html_to_list_text(html).splitlines()
+                if line.strip()
+            ]
+
+        rows = []
+
+        for block in self.html_to_data_text(html).split("\n\n"):
+            parts = []
+
+            for line in block.splitlines():
+                line = re.sub(r"^ *- ", "", line)
+
+                if line.startswith("**"):
+                    line = line[2:].removesuffix("**").replace(":**", ":", 1)
+
+                parts.append(line)
+
+            rows.append("; ".join(parts).replace(":; ", ": "))
+
+        return rows
+
+    @staticmethod
+    def continues_text(previous: str, text: str) -> bool:
+        """Tell whether text is the rest of a line wrapped by hand."""
+
+        # List markers such as "a)", "o" or "n:" start a new item
+        starts_item = re.match(r"\w[\s).:]|\w+:", text)
+
+        return previous.endswith("/") or (
+            # The bracket is still open: "(phụ trách" + "ALM và FTP)"
+            previous.count("(") > previous.count(")") and ")" in text
+        ) or (
+            text[:1].islower()
+            and not starts_item
+            and not previous.endswith((":", ";", "."))
+        )
+
+    @staticmethod
+    def has_line(tc, side: str, default: bool) -> bool:
+        """Tell whether a cell draws a border, or inherits it."""
+
+        borders = tc.xpath(f"./w:tcPr/w:tcBorders/w:{side}")
+
+        if not borders:
+            return default
+
+        return borders[0].get(qn("w:val")) not in (None, "nil", "none")
+
+    @staticmethod
+    def has_default_line(table, side: str) -> bool:
+        """Read a border of the table, or else of its closest style."""
+
+        borders = table._tbl.tblPr.xpath(f"./w:tblBorders/w:{side}")
+        style = table.style
+
+        while not borders and style is not None:
+            borders = style.element.xpath(f"./w:tblPr/w:tblBorders/w:{side}")
+            style = style.base_style
+
+        return bool(borders) and (
+            borders[0].get(qn("w:val")) not in (None, "nil", "none")
+        )
+
+    def get_fraction_text(self, table):
+        """
+        Write a formula drawn with a table as a division.
+
+        A line separates two cells, the others span both rows. A frame
+        around them is only accepted after an equals sign.
+        Return None for any other table.
+        """
+
+        rows = [row._tr.tc_lst for row in table.rows]
+
+        if len(rows) != 2 or len(rows[0]) != len(rows[1]):
+            return None
+
+        stacked = [
+            index
+            for index, tc in enumerate(rows[1])
+            if tc.vMerge != "continue"
+        ]
+
+        if len(stacked) != 1:
+            return None
+
+        def get_text(tc):
+            return self.normalize_text(" ".join(self.get_cell_lines(tc, table)))
+
+        top, bottom = (row[stacked[0]] for row in rows)
+        inside = self.has_default_line(table, "insideH")
+        is_divided = (
+            self.has_line(top, "bottom", inside)
+            or self.has_line(bottom, "top", inside)
+        )
+        is_framed = (
+            self.has_line(top, "top", self.has_default_line(table, "top"))
+            or self.has_line(
+                bottom, "bottom", self.has_default_line(table, "bottom")
+            )
+        )
+        follows_equals = any(
+            get_text(tc).endswith("=") for tc in rows[0][:stacked[0]]
+        )
+
+        if not is_divided or (is_framed and not follows_equals):
+            return None
+
+        terms = get_text(top), get_text(bottom)
+
+        if not all(terms):
+            return None
+
+        parts = [get_text(tc) for tc in rows[0]]
+        parts[stacked[0]] = " / ".join(
+            term
+            if re.fullmatch(r"\([^()]*\)|\[[^\[\]]*\]", term)
+            else f"({term})"
+            for term in terms
+        )
+
+        return " ".join(filter(None, parts))
+
+    def find_wrapped_rows(self, table):
+        """
+        Find rows that only hold the rest of the text of the row above.
+
+        Such rows have no line above them, although the table draws lines
+        between its real rows.
+        """
+
+        default = self.has_default_line(table, "insideH")
+        rows = list(table.rows)
+        has_line_above = [True] + [
+            any(self.has_line(tc, "bottom", default) for tc in above._tr.tc_lst)
+            or any(self.has_line(tc, "top", default) for tc in row._tr.tc_lst)
+            for above, row in zip(rows, rows[1:])
+        ]
+
+        # Without any line there is nothing to compare with
+        if not any(has_line_above[1:]):
+            return set()
+
+        def get_layout(row):
+            return [row.grid_cols_before] + [
+                tc.grid_span for tc in row._tr.tc_lst
+            ]
+
+        def get_texts(row):
+            return [
+                self.normalize_text(
+                    " ".join(p.text for p in tc.xpath("./w:p"))
+                )
+                for tc in row._tr.tc_lst
+            ]
+
+        wrapped = set()
+
+        # Row 1 follows the header, so it always starts a record
+        for index in range(2, len(rows)):
+            above, row = rows[index - 1], rows[index]
+
+            if has_line_above[index] or get_layout(above) != get_layout(row):
+                continue
+
+            texts = get_texts(row)
+            first_filled = next(filter(texts.__getitem__, range(len(texts))), 0)
+
+            # A value merged with the row above is shared, not blank
+            if any(
+                tc.vMerge is not None
+                for tc in row._tr.tc_lst[first_filled:]
+            ):
+                continue
+
+            filled = [
+                (previous, text)
+                for previous, text in zip(get_texts(above), texts)
+                if text
+            ]
+
+            if not texts[0] and filled and (
+                len(filled) == 1
+                or all(self.continues_text(*pair) for pair in filled)
+            ):
+                wrapped.add(index)
+
+        return wrapped
+
+    def find_stacked_areas(self, table):
+        """
+        Find merged rows with more labels, or fewer, than rows.
+
+        Return {first row: (number of rows, texts of each new row)}.
+        """
+
+        rows = [row._tr for row in table.rows]
+        areas = {}
+
+        for index, row in enumerate(rows):
+            cell = row.tc_lst[0]
+
+            if cell.vMerge != "restart":
+                continue
+
+            end = index + 1
+
+            while end < len(rows) and rows[end].tc_lst[0].vMerge == "continue":
+                end += 1
+
+            labels = [
+                line for line in self.get_cell_lines(cell, table)
+                if line.endswith(":")
+            ]
+
+            if len(labels) < 2 or len(labels) == end - index:
+                continue
+
+            fields = get_stacked_fields(rows[index:end])
+
+            if fields:
+                areas[index] = (end - index, fields)
+
+        return areas
+
     def table_to_html(self, table):
         """
         Extract one DOCX table and convert it to HTML.
@@ -189,8 +616,31 @@ class DocxProcessor:
         Preserve:
             - Horizontal merge: colspan
             - Vertical merge: rowspan
+
+        Rows that only continue the text above are joined to it, and a
+        fraction becomes a single cell.
         """
 
+        fraction = self.get_fraction_text(table)
+
+        if fraction:
+            return (
+                "<html>\n<body>\n<table border='1'>\n"
+                f"<tr>\n<td>{escape(fraction)}</td>\n</tr>\n"
+                "</table>\n</body>\n</html>"
+            )
+
+        inside = self.has_default_line(table, "insideH")
+        table = Table(
+            join_cut_cells(
+                split_tabbed_columns(table._tbl, self.is_label),
+                lambda tc, side: self.has_line(tc, side, inside),
+                self.is_label,
+                self.continues_text,
+            ),
+            table._parent,
+        )
+        lower_shifted_cells(table._tbl)
         grid = table._tbl.tblGrid
         total_columns = len(grid.gridCol_lst)
 
@@ -201,9 +651,34 @@ class DocxProcessor:
             )
 
         active_vertical_merges = {}
+        latest_cells = {}
+        wrapped_rows = self.find_wrapped_rows(table)
+        stacked_areas = self.find_stacked_areas(table)
+        stacked_end = 0
         html_rows = []
 
-        for row in table.rows:
+        for row_index, row in enumerate(table.rows):
+            if row_index in stacked_areas:
+                count, fields = stacked_areas[row_index]
+                stacked_end = row_index + count
+                html_rows.extend(
+                    [
+                        {
+                            "text": escape(text),
+                            "colspan": 1
+                            if index < len(texts) - 1
+                            else max(1, total_columns - index),
+                            "rowspan": 1,
+                        }
+                        for index, text in enumerate(texts)
+                    ]
+                    for texts in fields
+                )
+
+            if row_index < stacked_end:
+                continue
+
+            is_wrapped = row_index in wrapped_rows
             row_cells = []
             column_index = 0
 
@@ -251,13 +726,7 @@ class DocxProcessor:
                 # Extract cell text
                 # ---------------------------------------------
 
-                paragraphs = tc.xpath("./w:p")
-
-                cell_text = "\n".join(
-                    paragraph.text.strip()
-                    for paragraph in paragraphs
-                    if paragraph.text.strip()
-                )
+                cell_text = "\n".join(self.get_cell_lines(tc, table))
 
                 cell_text = escape(cell_text).replace(
                     "\n",
@@ -273,8 +742,18 @@ class DocxProcessor:
                         column_index
                     )
 
-                    if origin is not None:
+                    if origin is not None and not is_wrapped:
                         origin["rowspan"] += 1
+
+                    column_index += colspan
+                    continue
+
+                if is_wrapped:
+                    if cell_text:
+                        above = latest_cells[column_index]
+                        above["text"] = "<br>".join(
+                            filter(None, [above["text"], cell_text])
+                        )
 
                     column_index += colspan
                     continue
@@ -304,9 +783,11 @@ class DocxProcessor:
                         active_vertical_merges.pop(col, None)
 
                 row_cells.append(cell)
+                latest_cells[column_index] = cell
                 column_index += colspan
 
-            html_rows.append(row_cells)
+            if not is_wrapped:
+                html_rows.append(row_cells)
 
         # ---------------------------------------------
         # Generate HTML
@@ -423,57 +904,48 @@ class DocxProcessor:
         parser.feed(html)
 
         parts = self.split_table_grid(parser.rows)
-        is_data = False
+        is_data = has_labels = False
 
         if parts is not None:
             titles, header, body = parts
-            is_data = (
+            has_labels = (
                 self.get_column_labels(header, has_title=bool(titles))
                 is not None
+            )
+            is_data = (
+                has_labels
                 and any(cell["text"] for row in body for cell in row)
             )
 
             if is_data and not titles:
                 return "DATA"
 
-        rows = [
-            [
-                self.normalize_text(cell["text"])
-                for cell in row
-                if cell["text"]
-            ]
-            for row in parser.rows
+        form_rows = [
+            row for row in self.get_form_rows(parser.rows) if any(row)
         ]
-        rows = [row for row in rows if row]
+        kinds = [self.read_form_row(row)[0] for row in form_rows]
 
-        def count_pairs(is_label):
-            return sum(
-                len(row) % 2 == 0 and all(map(is_label, row[::2]))
-                for row in rows
-            )
-
-        label_rows = count_pairs(
-            lambda text: text.startswith("-") or text.endswith((":", "："))
-        )
-
-        if label_rows >= 2 and label_rows >= len(rows) * 0.3:
+        if kinds.count("pair") >= max(2, len(kinds) * 0.3):
             return "FORM"
 
         if is_data:
             return "DATA"
 
-        def is_number(text):
-            return re.match(r"^\d+\.?$", text)
-
-        is_numbered_list = (
-            rows
-            and is_number(rows[0][0])
-            and count_pairs(is_number) >= len(rows) / 2
-        )
+        # Numbered list, with headings or fields between its rows
+        if len(kinds) - kinds.count("text") >= max(2, len(kinds) * 0.3):
+            return "FORM"
 
         # No rows below the header: form heading, formula, signature
-        if is_numbered_list or (parts is not None and not body):
+        if parts is not None and not body:
             return "TEXT"
+
+        # Markdown has no merged cells, it would repeat their text
+        if any(
+            cell["colspan"] > 1 or cell["rowspan"] > 1
+            for row in parser.rows
+            for cell in row
+        ):
+            return "DATA" if has_labels else "FORM"
 
         return "UNKNOWN"
 
@@ -553,6 +1025,15 @@ class DocxProcessor:
             if len(cells) == 1:
                 text = cells[0]
 
+                # A list typed in one cell keeps its lines
+                if re.search(r"\n(- |\*\*)", "\n".join(
+                    cell["text"] for cell in row
+                )):
+                    output.extend(self.read_form_row([
+                        cell["text"] for cell in row if cell["text"].strip()
+                    ])[1])
+                    continue
+
                 if text.isupper():
                     output.append(f"\n## {text}")
                 else:
@@ -584,149 +1065,237 @@ class DocxProcessor:
 
         return "\n".join(output).strip()
 
-    def html_to_job_description_text(self, html):
-        """
-        Convert Job Description HTML into Semantic Text.
-
-        Preserve original cell boundaries and merge information.
-
-        Does not use Docling Markdown as the structural source,
-        because Markdown may duplicate merged-cell content.
-        """
+    def html_to_form_text(self, html):
+        """Convert a form row by row, each merged cell written once."""
 
         parser = TableHTMLParser()
         parser.feed(html)
 
-        if not parser.rows:
-            raise ValueError(
-                "Cannot parse Job Description HTML table."
-            )
+        return "\n".join(
+            line
+            for row in self.get_form_rows(parser.rows)
+            for line in self.read_form_row(row)[1]
+        ).strip()
+
+    def get_form_rows(self, rows):
+        """
+        Return the cell texts of each row, merged cells only once.
+
+        A cell merged over n rows that stacks n labels is split, so that
+        each label returns to its own row.
+        """
+
+        grid = self.expand_table_grid(rows)
+
+        if grid is None:
+            return [[cell["text"] for cell in row] for row in rows]
+
+        def get_stacked_lines(cell):
+            items = []
+
+            for line in map(self.normalize_text, cell["text"].split("\n")):
+                if items and line[:1].islower():
+                    items[-1] += f" {line}"
+                elif line:
+                    items.append(line)
+
+            return [self.unwrap_label(item) for item in items]
 
         output = []
-        current_section = None
+        stacks = {}
+        above = []
 
-        section_names = {
-            self.normalize_text(section).upper()
-            for section in self.JOB_SECTIONS
-        }
-
-        for row in parser.rows:
-
+        for row in grid:
             cells = [
                 cell
-                for cell in row
-                if self.normalize_text(cell["text"])
+                for index, cell in enumerate(row)
+                if not (index and cell is row[index - 1])
             ]
+            new = [
+                cell for cell in cells if not any(cell is x for x in above)
+            ]
+            stacked = {
+                id(cell): get_stacked_lines(cell)
+                for cell in new
+                if cell["rowspan"] > 1
+                and len(get_stacked_lines(cell)) == cell["rowspan"]
+            }
 
-            if not cells:
-                continue
+            if any(
+                all(line.endswith(":") for line in lines)
+                for lines in stacked.values()
+            ):
+                stacks.update(stacked)
 
-            # ---------------------------------------------
-            # Single cell: title, section or content
-            # ---------------------------------------------
+            texts = []
 
-            if len(cells) == 1:
-                cell = cells[0]
+            for cell in cells:
+                if stacks.get(id(cell)):
+                    texts.append(stacks[id(cell)].pop(0))
+                elif id(cell) not in stacks and any(cell is x for x in new):
+                    texts.append(cell["text"])
 
-                text = self.normalize_text(
-                    cell["text"]
-                )
+            output.append(texts)
+            above = row
 
-                normalized = text.upper()
+        return output
 
-                is_full_width = (
-                    cell["colspan"] > 1
-                    or cell["rowspan"] > 1
-                )
+    @staticmethod
+    def unwrap_label(text: str) -> str:
+        """Move the colon of a label wrapped by hand to its end."""
 
-                if normalized in section_names:
-                    current_section = normalized
+        match = re.fullmatch(r"([^:]+?)\s*:\s*([^:]+)", text)
 
-                    output.append(
-                        f"\n## {normalized}"
-                    )
+        if match and match[2][0].islower():
+            return f"{match[1]} {match[2]}:"
 
-                elif (
-                    normalized == "MÔ TẢ CHỨC DANH"
-                    or (
-                        is_full_width
-                        and normalized in section_names
-                    )
+        return text
+
+    def read_form_row(self, texts):
+        """
+        Return the kind of a form row and its lines.
+
+        Kinds: "pair" (label and value), "list" (1. text) or "text".
+        """
+
+        filled = [text for text in texts if text.strip()]
+
+        if not filled:
+            return "text", []
+
+        # A single field: "- Label : value"
+        is_field = len(texts) == 1 and re.fullmatch(
+            r"- [^:\n]{2,60} : [^\n]+", texts[0]
+        )
+
+        if len(texts) == 1 and not is_field:
+            lines = []
+
+            for line in map(self.normalize_text, filled[0].split("\n")):
+                if lines and line and self.continues_text(lines[-1], line):
+                    lines[-1] += f" {line}"
+                elif line.strip("- "):
+                    lines.append(line)
+
+            if len(lines) == 1 and lines[0].isupper():
+                lines = [f"\n## {lines[0]}"]
+
+            return "text", lines
+
+        # Put "-", "1." and ":" back with the text they were cut from
+        cells = []
+        marked = []
+
+        for text in texts:
+            # Two fields typed in one cell: "4 năm <tab> - Quản lý : ..."
+            for part in re.split(r"\t\s*(?=- )", text.strip()):
+                if (
+                    cells
+                    and re.fullmatch(r"\d{1,2}\.?|-", cells[-1])
+                    and part
+                    and not part.startswith("-")
                 ):
-                    output.append(
-                        f"\n## {normalized}"
-                    )
+                    cells[-1] += f" {part}"
+                    marked[-1] = True
+                    continue
 
-                else:
-                    output.append(text)
+                if (
+                    part.startswith(":")
+                    and len(cells) > 1
+                    and not cells[-1]
+                    and cells[-2]
+                    and not cells[-2].endswith(":")
+                ):
+                    cells.pop()
+                    marked.pop()
 
-                continue
+                if cells and cells[-1] and part.startswith(":"):
+                    cells[-1] = cells[-1].rstrip(" :") + ":"
+                    part = part[1:].strip()
 
-            # ---------------------------------------------
-            # Multiple cells
-            # ---------------------------------------------
+                    if not part:
+                        continue
 
-            parts = [
-                self.normalize_text(cell["text"])
-                for cell in cells
-            ]
+                cells.append(part)
+                marked.append(False)
 
-            # ---------------------------------------------
-            # Detect label-value pairs
-            # ---------------------------------------------
+        fields = []
 
-            is_label_value_row = (
-                len(cells) >= 2
-                and len(cells) % 2 == 0
-            )
+        for cell, is_marked in zip(cells, marked):
+            heading, _, last = cell.rpartition("\n")
 
-            if is_label_value_row:
-                for index in range(0, len(cells), 2):
-                    label = parts[index]
-                    value = parts[index + 1]
+            if last.startswith("-") and last.endswith(":"):
+                cell = last
+            else:
+                heading = ""
 
-                    is_label = (
-                        label.startswith("-")
-                        or label.endswith(":")
-                        or label.endswith("：")
-                    )
+                if "\n" in cell and ":" in cell.split("\n")[0]:
+                    cell = self.unwrap_label(cell)
 
-                    if not is_label:
-                        is_label_value_row = False
+            text = self.normalize_text(cell)
+            label, colon, value = text.partition(" : ")
+
+            # Several labels in one cell: their values cannot be told apart
+            if text.endswith(":") and label != text:
+                fields = []
+                break
+
+            if len(re.findall(r":\s*(?:\n|$)", cell)) > 1:
+                fields = []
+                break
+
+            if text.endswith(":"):
+                label, value = text, ""
+            elif not colon or "\n" in cell:
+                needs_value = fields and not fields[-1][2]
+
+                if (
+                    not text.startswith("-")
+                    or len(text) > 80
+                    or is_marked
+                    or needs_value
+                ):
+                    if not fields:
                         break
 
-            if is_label_value_row:
-                for index in range(0, len(cells), 2):
-                    label = parts[index]
-                    value = parts[index + 1]
+                    fields[-1][2].append(cell)
+                    continue
 
-                    label = label.lstrip("-").strip()
-                    label = label.rstrip(":：").strip()
+            fields.append((
+                self.normalize_text(heading),
+                label.strip("- :"),
+                [value] if value else [],
+            ))
 
-                    if value:
-                        output.append(
-                            f"- **{label}:** {value}"
-                        )
-                    else:
-                        output.append(
-                            f"- **{label}:**"
-                        )
+        if not fields:
+            cells = [self.normalize_text(cell) for cell in cells if cell]
 
-            else:
-                # Preserve original content without guessing
-                # relationships between merged cells.
-                output.append(
-                    " | ".join(parts)
+            if marked[0]:
+                is_list = all(
+                    is_marked for is_marked, cell in zip(marked, cells)
                 )
+                return "list", cells if is_list else [" | ".join(cells)]
 
-        semantic_text = "\n".join(output).strip()
+            return "text", [" | ".join(cells)]
 
-        if not semantic_text:
-            raise ValueError(
-                "Job Description Semantic Text is empty."
-            )
+        lines = []
 
-        return semantic_text
+        for heading, label, values in fields:
+            if heading:
+                lines.append(heading)
+
+            items = [
+                self.normalize_text(item).replace(" ,", ",").rstrip(" ,")
+                for item in " ".join(filter(None, values)).split("\n")
+            ]
+
+            if len(items) == 1:
+                lines.append(f"- **{label}:** {items[0]}".rstrip())
+            else:
+                lines.append(f"- **{label}:**")
+                lines.extend(f"  - {item}" for item in items if item)
+
+        return "pair", lines
 
     def html_to_sila_case_text(self, html: str) -> str:
         parser = TableHTMLParser()
@@ -825,11 +1394,13 @@ class DocxProcessor:
                     for name, cell in zip(labels, row)
                     if cell is row[index]
                 ))
-                items = [
-                    self.normalize_text(item)
-                    for item in value.split("\n")
-                    if item.strip()
-                ]
+                items = []
+
+                for item in map(self.normalize_text, value.split("\n")):
+                    if items and item and self.continues_text(items[-1], item):
+                        items[-1] += f" {item}"
+                    elif item:
+                        items.append(item)
 
                 if not items:
                     continue
@@ -971,6 +1542,14 @@ class DocxProcessor:
         if width < 2 or (is_single_row and has_title and width < 3):
             return None
 
+        # A colon at the end of a line belongs to a form field
+        if any(
+            re.search(r":\s*(\n|$)", cell["text"])
+            for row in header
+            for cell in row
+        ):
+            return None
+
         labels = []
         sources = {}
 
@@ -1078,7 +1657,7 @@ class DocxProcessor:
             return self.html_to_data_text(html)
 
         elif table_type == "FORM":
-            return self.html_to_job_description_text(html)
+            return self.html_to_form_text(html)
 
         elif table_type == "TEXT":
             return self.html_to_list_text(html)
@@ -1294,9 +1873,9 @@ class DocxProcessor:
 
                     for row in table.rows:
                         cells = [
-                            cell.text.strip()
+                            "\n".join(self.get_cell_lines(cell._tc, table))
                             for cell in row.cells
-                            if cell.text.strip()
+                            if cell.text.strip() or cell.tables
                         ]
 
                         if cells:
